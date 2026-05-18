@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>West Highland Way — 154 km durch die schottischen Highlands · April 2026</title>
+<meta name="description" content="Ein Reisetagebuch vom West Highland Way. Sieben Etappen von Milngavie bis Fort William durch Loch Lomond, Rannoch Moor und Glen Coe." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Inter:wght@300..700&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0f0c;
+    --bg-soft:#11171313;
+    --ink:#f3efe6;
+    --ink-dim:#a8a399;
+    --moss:#1a2a1c;
+    --moss-deep:#0d1810;
+    --heather:#7a4a6b;
+    --gold:#c9a84c;
+    --gold-soft:#e6c878;
+    --line:rgba(243,239,230,.14);
+    --line-soft:rgba(243,239,230,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{font-feature-settings:"ss01","cv11"}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--gold);color:var(--moss-deep)}
+
+  /* ───── shared ─── */
+  .display{font-family:'Fraunces',serif;font-weight:300;letter-spacing:-.025em;line-height:.95;font-variation-settings:"opsz" 144,"SOFT" 30}
+  .serif{font-family:'Fraunces',serif}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em}
+  .eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .container{max-width:1480px;margin:0 auto;padding:0 clamp(20px,4vw,64px)}
+  .rule{height:1px;background:var(--line);width:100%}
+
+  /* ───── nav ───── */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(11,15,12,.85),rgba(11,15,12,.5) 70%,transparent);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+  .nav.scrolled{background:rgba(11,15,12,.92);border-bottom-color:var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Fraunces',serif;font-size:18px;font-weight:400;letter-spacing:.01em}
+  .brand-mark{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font-family:'Fraunces',serif;font-style:italic;font-size:14px;border-radius:50%}
+  .nav-menu{display:flex;gap:2px;align-items:center}
+  .nav-menu a{position:relative;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;color:var(--ink-dim);transition:color .25s}
+  .nav-menu a:hover,.nav-menu a.active{color:var(--ink)}
+  .nav-menu a::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+  .nav-menu a:hover::after,.nav-menu a.active::after{transform:scaleX(1)}
+  .nav-cta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gold);letter-spacing:.16em;text-transform:uppercase}
+  .nav-cta .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(201,168,76,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  .burger{display:none;width:36px;height:36px;border:1px solid var(--line);background:transparent;color:var(--ink);align-items:center;justify-content:center;border-radius:4px;cursor:pointer}
+  .burger span{display:block;width:18px;height:1px;background:currentColor;position:relative}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;right:0;height:1px;background:currentColor}
+  .burger span::before{top:-6px}.burger span::after{top:6px}
+  @media(max-width:980px){
+    .nav-menu{position:fixed;top:68px;left:0;right:0;background:rgba(11,15,12,.98);flex-direction:column;align-items:stretch;padding:12px;border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .35s cubic-bezier(.7,0,.2,1)}
+    .nav-menu.open{transform:translateY(0)}
+    .nav-menu a{padding:14px 8px}
+    .burger{display:inline-flex}
+    .nav-cta{display:none}
+  }
+
+  /* ───── hero ───── */
+  .hero{position:relative;min-height:100vh;overflow:hidden;display:grid;place-items:end stretch;padding-bottom:clamp(40px,8vh,90px);isolation:isolate}
+  .hero-bg{position:absolute;inset:0;z-index:-2}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.08);animation:kenburns 28s ease-out infinite alternate;filter:saturate(.85) contrast(1.02)}
+  @keyframes kenburns{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.18) translate(-2%,-2%)}}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,15,12,.55) 0%,rgba(11,15,12,.15) 30%,rgba(11,15,12,.4) 60%,rgba(11,15,12,.96) 100%)}
+  .mist{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 20% 80%,rgba(255,255,255,.06),transparent 50%),radial-gradient(ellipse at 80% 30%,rgba(201,168,76,.08),transparent 60%);mix-blend-mode:screen;animation:mist-drift 22s ease-in-out infinite alternate}
+  @keyframes mist-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-3%,2%) scale(1.1)}}
+  .hero-meta{position:absolute;top:calc(68px + 5vh);left:50%;transform:translateX(-50%);display:flex;gap:24px;align-items:center;color:var(--ink-dim);font-size:11px;letter-spacing:.3em;text-transform:uppercase;flex-wrap:wrap;justify-content:center;width:90%}
+  .hero-meta .sep{width:1px;height:14px;background:var(--line)}
+  .hero-content{padding:0 clamp(20px,4vw,64px);max-width:1480px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
+  .hero-title{font-size:clamp(60px,13vw,220px);color:var(--ink);letter-spacing:-.04em;line-height:.88;margin:0}
+  .hero-title em{font-style:italic;font-weight:400;color:var(--gold-soft);font-variation-settings:"opsz" 144,"SOFT" 100}
+  .hero-tagline{max-width:420px;text-align:right;color:var(--ink-dim);font-size:14px;line-height:1.6}
+  .hero-tagline strong{color:var(--ink);font-weight:500;display:block;margin-bottom:8px;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+  .hero-stats{position:absolute;left:0;right:0;bottom:0;border-top:1px solid var(--line);background:rgba(11,15,12,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .hero-stats-inner{max-width:1480px;margin:0 auto;padding:18px clamp(20px,4vw,64px);display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .stat{display:flex;flex-direction:column;gap:4px}
+  .stat .k{font-family:'Fraunces',serif;font-size:clamp(20px,2.4vw,32px);color:var(--ink);font-weight:300}
+  .stat .l{font-size:10.5px;color:var(--ink-dim);letter-spacing:.22em;text-transform:uppercase}
+  .scroll-hint{position:absolute;bottom:clamp(80px,11vh,130px);left:clamp(20px,4vw,64px);display:flex;flex-direction:column;gap:10px;color:var(--ink-dim);font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg)}
+  .scroll-hint::before{content:"";width:1px;height:60px;background:linear-gradient(180deg,transparent,var(--gold));margin-bottom:8px;animation:scroll-pulse 2.2s ease-in-out infinite}
+  @keyframes scroll-pulse{0%,100%{opacity:.3;height:40px}50%{opacity:1;height:70px}}
+  @media(max-width:780px){
+    .hero-content{grid-template-columns:1fr}
+    .hero-tagline{text-align:left;max-width:none}
+    .hero-stats-inner{grid-template-columns:repeat(2,1fr);gap:14px}
+    .scroll-hint{display:none}
+  }
+
+  /* ───── intro ───── */
+  .intro{position:relative;padding:clamp(80px,14vh,180px) 0;background:linear-gradient(180deg,var(--bg),var(--moss-deep))}
+  .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,8vw,140px);align-items:start}
+  .intro-lede{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,3.4vw,46px);line-height:1.12;letter-spacing:-.015em}
+  .intro-lede .accent{color:var(--gold-soft);font-style:italic}
+  .intro-body{color:var(--ink-dim);font-size:16px;line-height:1.75;max-width:520px}
+  .intro-body p+p{margin-top:1em}
+  .intro-body strong{color:var(--ink);font-weight:500}
+  .gaelic{display:inline-flex;flex-direction:column;gap:2px;border-left:2px solid var(--gold);padding:6px 0 6px 14px;margin:24px 0;font-family:'Fraunces',serif;font-style:italic;font-size:18px;color:var(--ink)}
+  .gaelic span{font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);font-family:'JetBrains Mono',monospace}
+  @media(max-width:880px){.intro-grid{grid-template-columns:1fr;gap:40px}}
+
+  /* ───── route map (stage rail) ─── */
+  .route{padding:clamp(80px,12vh,140px) 0;background:var(--moss-deep);border-block:1px solid var(--line-soft)}
+  .route-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px;margin-bottom:60px}
+  .route-head h2{margin:0;font-size:clamp(36px,5vw,72px);font-family:'Fraunces',serif;font-weight:300;letter-spacing:-.02em;line-height:1}
+  .route-head h2 em{font-style:italic;color:var(--gold-soft)}
+  .route-rail{position:relative;display:grid;grid-template-columns:repeat(9,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .route-rail::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 16px)}
+  .stop{padding:36px 14px;border-right:1px solid var(--line-soft);position:relative;transition:background .4s}
+  .stop:last-child{border-right:none}
+  .stop:hover{background:rgba(201,168,76,.05)}
+  .stop .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);position:absolute;top:50%;left:14px;transform:translateY(-50%);box-shadow:0 0 0 4px var(--moss-deep)}
+  .stop .km{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:.18em;margin-bottom:14px}
+  .stop .name{font-family:'Fraunces',serif;font-size:15px;color:var(--ink);line-height:1.25;margin-bottom:6px}
+  .stop .date{font-size:10.5px;color:var(--ink-dim);letter-spacing:.2em;text-transform:uppercase}
+  @media(max-width:980px){
+    .route-rail{grid-template-columns:repeat(3,1fr);border-bottom:none}
+    .route-rail::before{display:none}
+    .stop{border-bottom:1px solid var(--line-soft)}
+  }
+
+  /* ───── chapter ───── */
+  .chapter{position:relative;padding:clamp(80px,14vh,180px) 0;overflow:hidden}
+  .chapter+.chapter{border-top:1px solid var(--line-soft)}
+  .ch-head{display:grid;grid-template-columns:auto 1fr auto;gap:48px;align-items:end;margin-bottom:clamp(40px,7vh,80px)}
+  .ch-num{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(80px,12vw,180px);line-height:.85;color:transparent;-webkit-text-stroke:1px var(--gold);letter-spacing:-.04em}
+  .ch-title{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .ch-title .eyebrow{display:flex;align-items:center;gap:14px}
+  .ch-title .eyebrow::before{content:"";width:40px;height:1px;background:var(--gold)}
+  .ch-title h2{margin:0;font-family:'Fraunces',serif;font-weight:300;font-size:clamp(40px,5.5vw,84px);letter-spacing:-.02em;line-height:.95}
+  .ch-title h2 em{font-style:italic;color:var(--gold-soft);font-variation-settings:"opsz" 144,"SOFT" 80}
+  .ch-meta{display:flex;flex-direction:column;gap:6px;text-align:right;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);min-width:160px}
+  .ch-meta b{display:block;font-family:'Fraunces',serif;font-size:22px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:400}
+  @media(max-width:880px){.ch-head{grid-template-columns:1fr;gap:18px}.ch-meta{text-align:left}}
+
+  /* layouts */
+  .layout-prose{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(28px,5vw,72px);align-items:start}
+  .layout-prose .prose{font-size:16px;line-height:1.75;color:var(--ink-dim);max-width:520px}
+  .layout-prose .prose p+p{margin-top:1em}
+  .layout-prose .prose strong{color:var(--ink);font-weight:500}
+  .layout-prose .prose .drop::first-letter{font-family:'Fraunces',serif;font-size:64px;line-height:.85;float:left;padding:8px 12px 0 0;color:var(--gold);font-weight:300}
+  .pull{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.6vw,32px);color:var(--ink);line-height:1.25;border-left:2px solid var(--gold);padding:8px 0 8px 20px;margin:32px 0}
+  @media(max-width:880px){.layout-prose{grid-template-columns:1fr}}
+
+  /* photo grids */
+  .grid{display:grid;gap:14px}
+  .g-2{grid-template-columns:repeat(2,1fr)}
+  .g-3{grid-template-columns:repeat(3,1fr)}
+  .g-4{grid-template-columns:repeat(4,1fr)}
+  .g-edit{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+  .g-edit .col{display:grid;gap:14px}
+  .g-quilt{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:140px;gap:14px}
+  .g-quilt > *{overflow:hidden}
+  .q-1{grid-column:span 4;grid-row:span 2}
+  .q-2{grid-column:span 2;grid-row:span 2}
+  .q-3{grid-column:span 2;grid-row:span 2}
+  .q-4{grid-column:span 4;grid-row:span 2}
+  @media(max-width:880px){
+    .g-3,.g-4,.g-edit{grid-template-columns:repeat(2,1fr)}
+    .g-quilt{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+    .q-1,.q-2,.q-3,.q-4{grid-column:span 1;grid-row:span 1}
+    .q-1,.q-4{grid-column:span 2}
+  }
+
+  .frame{position:relative;overflow:hidden;background:#000;border-radius:2px;isolation:isolate}
+  .frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.6,.2,1),filter .6s}
+  .frame:hover img{transform:scale(1.05);filter:saturate(1.1)}
+  .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,15,12,.5));opacity:0;transition:opacity .4s;pointer-events:none}
+  .frame:hover::after{opacity:1}
+  .frame.has-cap .cap{position:absolute;left:18px;right:18px;bottom:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);text-shadow:0 1px 8px rgba(0,0,0,.8);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none}
+  .frame.has-cap:hover .cap{opacity:1;transform:translateY(0)}
+  .frame .tag{position:absolute;top:14px;left:14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;color:var(--gold);background:rgba(11,15,12,.7);padding:5px 9px;border:1px solid rgba(201,168,76,.4)}
+  .ar-3-2{aspect-ratio:3/2}
+  .ar-2-3{aspect-ratio:2/3}
+  .ar-4-3{aspect-ratio:4/3}
+  .ar-1{aspect-ratio:1}
+  .ar-16-9{aspect-ratio:16/9}
+
+  /* hero banner inside chapter */
+  .ch-banner{position:relative;height:clamp(420px,70vh,780px);overflow:hidden;margin-bottom:clamp(40px,7vh,80px)}
+  .ch-banner img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 4s ease}
+  .ch-banner.parallax img{will-change:transform}
+  .ch-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,var(--bg))}
+  .ch-banner .overlay-text{position:absolute;left:clamp(20px,4vw,64px);bottom:clamp(40px,8vh,90px);right:clamp(20px,4vw,64px);display:flex;justify-content:space-between;align-items:end;color:var(--ink);z-index:2;gap:24px;flex-wrap:wrap}
+  .ch-banner .overlay-text h3{margin:0;font-family:'Fraunces',serif;font-weight:300;font-size:clamp(32px,4.5vw,64px);line-height:1;letter-spacing:-.02em;font-style:italic;color:var(--gold-soft)}
+  .ch-banner .overlay-text .coord{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--ink-dim);text-align:right}
+  .ch-banner .overlay-text .coord b{display:block;color:var(--ink);font-weight:400;margin-bottom:4px}
+
+  /* fact card */
+  .factcard{border:1px solid var(--line);padding:32px;position:relative;display:flex;flex-direction:column;gap:14px;background:linear-gradient(135deg,rgba(201,168,76,.04),transparent 60%)}
+  .factcard::before{content:"";position:absolute;top:0;left:0;width:32px;height:1px;background:var(--gold)}
+  .factcard h4{margin:0;font-family:'Fraunces',serif;font-weight:400;font-size:22px;letter-spacing:-.01em;line-height:1.2}
+  .factcard p{margin:0;font-size:14px;line-height:1.7;color:var(--ink-dim)}
+  .factcard .kw{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:.22em;text-transform:uppercase}
+
+  .fact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(40px,6vh,72px)}
+  @media(max-width:880px){.fact-row{grid-template-columns:1fr}}
+
+  /* ───── outro ───── */
+  .outro{position:relative;padding:clamp(80px,14vh,180px) 0;background:radial-gradient(ellipse at center top,rgba(201,168,76,.08),transparent 60%),var(--moss-deep);text-align:center;overflow:hidden}
+  .outro::before{content:"";position:absolute;inset:0;background:url("2026-05-02_006_Fort_William_Loch_Linnhe.jpg") center/cover;opacity:.18;filter:saturate(.6)}
+  .outro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--moss-deep) 0%,transparent 30%,transparent 70%,var(--moss-deep) 100%)}
+  .outro-inner{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+  .outro h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(48px,8vw,128px);letter-spacing:-.03em;line-height:.95;margin:0 0 24px}
+  .outro h2 em{font-style:italic;color:var(--gold-soft)}
+  .outro p{color:var(--ink-dim);font-size:18px;line-height:1.7;max-width:620px;margin:0 auto 40px}
+  .toast{display:inline-flex;flex-direction:column;align-items:center;gap:8px;padding:24px 32px;border:1px solid var(--gold);color:var(--gold);font-family:'Fraunces',serif;font-style:italic;font-size:24px;letter-spacing:-.01em}
+  .toast span{font-style:normal;font-size:10px;letter-spacing:.3em;color:var(--ink-dim);font-family:'JetBrains Mono',monospace;text-transform:uppercase}
+
+  /* ───── footer ───── */
+  footer{background:#080b09;color:var(--ink-dim);font-size:13px;padding:60px 0 40px;border-top:1px solid var(--line-soft)}
+  .foot{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px}
+  .foot h5{font-family:'Fraunces',serif;font-weight:400;font-size:18px;color:var(--ink);margin:0 0 14px}
+  .foot p,.foot li{line-height:1.7;font-size:13.5px}
+  .foot ul{list-style:none;margin:0;padding:0}
+  .foot a:hover{color:var(--gold)}
+  .foot-bot{display:flex;justify-content:space-between;border-top:1px solid var(--line-soft);padding-top:24px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);flex-wrap:wrap;gap:14px}
+  @media(max-width:780px){.foot{grid-template-columns:1fr}}
+
+  /* ───── motion reveals ───── */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.6,.2,1),transform 1s cubic-bezier(.2,.6,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal-stagger > *{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.6,.2,1),transform .9s cubic-bezier(.2,.6,.2,1)}
+  .reveal-stagger.in > *{opacity:1;transform:none}
+  .reveal-stagger.in > *:nth-child(1){transition-delay:.05s}
+  .reveal-stagger.in > *:nth-child(2){transition-delay:.13s}
+  .reveal-stagger.in > *:nth-child(3){transition-delay:.21s}
+  .reveal-stagger.in > *:nth-child(4){transition-delay:.29s}
+  .reveal-stagger.in > *:nth-child(5){transition-delay:.37s}
+  .reveal-stagger.in > *:nth-child(6){transition-delay:.45s}
+  .reveal-stagger.in > *:nth-child(7){transition-delay:.53s}
+  .reveal-stagger.in > *:nth-child(8){transition-delay:.61s}
+  @media (prefers-reduced-motion:reduce){
+    .reveal,.reveal-stagger > *{opacity:1;transform:none;transition:none}
+    .hero-bg img{animation:none}
+    .mist{animation:none}
+  }
+
+  /* progress */
+  .progress{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0;z-index:60;transition:width .12s linear}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- ─────────── NAV ─────────── -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">W</span>
+      <span>West Highland Way<span style="color:var(--ink-dim);font-style:italic"> · 2026</span></span>
+    </a>
+    <div class="nav-menu" id="navMenu">
+      <a href="#prolog">Prolog</a>
+      <a href="#edinburgh">Edinburgh</a>
+      <a href="#etappe-1">I · Drymen</a>
+      <a href="#etappe-2">II · Lomond</a>
+      <a href="#etappe-3">III · Inverarnan</a>
+      <a href="#etappe-4">IV · Orchy</a>
+      <a href="#etappe-5">V · Rannoch</a>
+      <a href="#fort-william">Ziel</a>
+    </div>
+    <div class="nav-cta"><span class="dot"></span>96 mi · Live</div>
+    <button class="burger" id="burger" aria-label="Menü"><span></span></button>
+  </div>
+</nav>
+
+<!-- ─────────── HERO ─────────── -->
+<header class="hero" id="top">
+  <div class="hero-bg"><img src="2026-04-30_001_WHW_Etappe5_Rannoch_Moor.jpg" alt="Highland Berg im Morgenlicht" /></div>
+  <div class="mist"></div>
+  <div class="hero-meta">
+    <span>56° 49′ N · 5° 06′ W</span>
+    <span class="sep"></span>
+    <span>April — Mai · MMXXVI</span>
+    <span class="sep"></span>
+    <span>Ein Reisetagebuch</span>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title display">West<br><em>Highland</em><br>Way.</h1>
+    <p class="hero-tagline">
+      <strong>An Slighe Gàidhealach an Iar</strong>
+      Neun Tage, sieben Etappen, hundertvierundfünfzig Kilometer durch Moor, Glen und das launische Wetter Schottlands — vom Stadtrand Glasgows bis zum Fuß des Ben Nevis.
+    </p>
+  </div>
+  <div class="scroll-hint">scroll · weiter unten</div>
+  <div class="hero-stats">
+    <div class="hero-stats-inner">
+      <div class="stat"><span class="k">154 km</span><span class="l">Gesamtstrecke</span></div>
+      <div class="stat"><span class="k">7</span><span class="l">Wanderetappen</span></div>
+      <div class="stat"><span class="k">≈ 3 400 m</span><span class="l">Höhenmeter ↑</span></div>
+      <div class="stat"><span class="k">2 Freunde</span><span class="l">Christian &amp; Co.</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ─────────── INTRO ─────────── -->
+<section class="intro container">
+  <div class="intro-grid">
+    <div class="reveal">
+      <p class="eyebrow">§ 01 — Auftakt</p>
+      <h2 class="intro-lede" style="margin-top:18px">
+        Es gibt Wege, die führen <span class="accent">irgendwohin</span>. Und es gibt Wege, die führen <span class="accent">zu einem zurück</span>. Der West Highland Way ist beides — Schottlands ältester Fernwanderweg, eröffnet 1980, und eine 154 Kilometer lange Verabredung mit Wind, Stein und Whisky.
+      </h2>
+    </div>
+    <div class="reveal" style="transition-delay:.15s">
+      <p class="eyebrow">Vorwort</p>
+      <div class="intro-body" style="margin-top:18px">
+        <p>Wir starten in <strong>Milngavie</strong>, einem Vorort am Rand Glasgows, dessen Name auf Englisch ungefähr wie „<em>Mull-Guy</em>" ausgesprochen wird — das gälische Erbe verlangt Demut schon vor dem ersten Schritt. Von dort folgen wir der weißen Distel auf braunem Holzpfeil hinauf in die <strong>Lowlands</strong>, hinein in die <strong>Trossachs</strong>, am östlichen Ufer des <strong>Loch Lomond</strong> entlang und schließlich über das <strong>Rannoch Moor</strong> bis nach <strong>Fort William</strong>.</p>
+        <p>Dieses Tagebuch dokumentiert die Reise vom 24. April bis zum 2. Mai 2026 — Foto für Foto, Etappe für Etappe, Bier für Bier.</p>
+        <div class="gaelic">"Mìle fàilte"<span>Tausend mal willkommen</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── ROUTE RAIL ─────────── -->
+<section class="route">
+  <div class="container">
+    <div class="route-head reveal">
+      <h2>Die <em>Etappen.</em></h2>
+      <p class="mono" style="font-size:11px;color:var(--ink-dim);letter-spacing:.22em;text-transform:uppercase;max-width:360px">Sieben Tagesziele von der Lowland-Buchenallee bis zum Glen unterm Nevis. Klick eine Marke an, um zum Kapitel zu springen.</p>
+    </div>
+    <div class="route-rail reveal-stagger">
+      <a href="#prolog" class="stop"><div class="dot"></div><div class="km">D ‒ 1</div><div class="name">Düsseldorf → Edinburgh</div><div class="date">24. April</div></a>
+      <a href="#edinburgh" class="stop"><div class="dot"></div><div class="km">D 0</div><div class="name">Edinburgh Old Town</div><div class="date">25. April</div></a>
+      <a href="#etappe-1" class="stop"><div class="dot"></div><div class="km">KM 30</div><div class="name">Milngavie → Drymen</div><div class="date">26. April</div></a>
+      <a href="#etappe-2" class="stop"><div class="dot"></div><div class="km">KM 52</div><div class="name">Drymen → Balmaha</div><div class="date">27. April</div></a>
+      <a href="#etappe-3" class="stop"><div class="dot"></div><div class="km">KM 76</div><div class="name">Rowardennan → Inverarnan</div><div class="date">28. April</div></a>
+      <a href="#etappe-4" class="stop"><div class="dot"></div><div class="km">KM 110</div><div class="name">Glen Falloch → Br. of Orchy</div><div class="date">29. April</div></a>
+      <a href="#etappe-5" class="stop"><div class="dot"></div><div class="km">KM 142</div><div class="name">Rannoch Moor → Kinlochleven</div><div class="date">30. April</div></a>
+      <a href="#fort-william" class="stop"><div class="dot"></div><div class="km">KM 154</div><div class="name">Kinlochleven → Fort William</div><div class="date">1. Mai</div></a>
+      <a href="#outro" class="stop"><div class="dot"></div><div class="km">∞</div><div class="name">Ziel · Slàinte!</div><div class="date">2. Mai</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── PROLOG ─────────── -->
+<section class="chapter" id="prolog">
+  <div class="container">
+    <div class="ch-head reveal">
+      <div class="ch-num">00</div>
+      <div class="ch-title">
+        <p class="eyebrow">24. April 2026 — Prolog</p>
+        <h2>Düsseldorf, dann <em>Edinburgh.</em></h2>
+      </div>
+      <div class="ch-meta"><b>Anreise</b><span>1 245 km Luftlinie</span><span>2h flight · 0 km zu Fuß</span></div>
+    </div>
+
+    <div class="layout-prose reveal">
+      <div class="prose">
+        <p class="drop">Es beginnt — wie so vieles — am Flughafen Düsseldorf. Mit Rucksack, Wanderstöcken und dem leisen Verdacht, dass wir auf eine Sache zugehen, die größer ist als unsere bisher größte Sache. Boarding, Wolken, ein zaghafter Sonnenstrahl über den Hebriden, Landung in Edinburgh. Es regnet. Natürlich.</p>
+        <p>Schottland empfängt uns mit der ganzen Bandbreite seines Repertoires: Nieselregen, Akzent, und einem Taxifahrer, der erklärt, der West Highland Way sei „<em>not the worst idea you've had this week</em>" — was wir als Kompliment werten.</p>
+      </div>
+      <div class="grid g-3 reveal-stagger">
+        <div class="frame ar-2-3 has-cap"><img src="2026-04-24_001_Duesseldorf_Flughafen.jpg" alt="" loading="lazy" /><span class="tag">DUS</span><span class="cap">07:42 · Abflug</span></div>
+        <div class="frame ar-2-3 has-cap"><img src="2026-04-24_004_Edinburgh_Flughafen.jpg" alt="" loading="lazy" /><span class="tag">EDI</span><span class="cap">Ankunft Schottland</span></div>
+        <div class="frame ar-2-3 has-cap"><img src="2026-04-24_006_Anreise.jpg" alt="" loading="lazy" /><span class="tag">→ City</span><span class="cap">Erster Whisky</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── EDINBURGH ─────────── -->
+<section class="chapter" id="edinburgh" style="background:var(--moss-deep)">
+  <div class="ch-banner parallax">
+    <img src="2026-04-25_002_Edinburgh_Altstadt.jpg" alt="Edinburgh Old Town" data-speed="0.3" loading="lazy" />
+    <div class="overlay-text">
+      <h3>"Auld Reekie" — alte Räucherkammer.</h3>
+      <div class="coord"><b>55° 57′ N · 3° 11′ W</b>Edinburgh, Schottland</div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="ch-head reveal">
+      <div class="ch-num">01</div>
+      <div class="ch-title">
+        <p class="eyebrow">25. April 2026 — Akklimatisierung</p>
+        <h2>Edinburghs <em>steinerne Stunde.</em></h2>
+      </div>
+      <div class="ch-meta"><b>1 Tag</b><span>Old Town · Royal Mile</span><span>Castle Rock · 130 m</span></div>
+    </div>
+
+    <div class="layout-prose reveal">
+      <div class="prose">
+        <p class="drop">Bevor man auf einen Weg geht, lohnt es sich, die Stadt zu besuchen, die ihn nicht kennt — Edinburgh ignoriert den West Highland Way mit der vornehmen Gelassenheit einer Königsresidenz. Sie hat anderes zu tun. Sie hat Geschichte zu tragen.</p>
+        <div class="pull">Die Royal Mile riecht nach Steinkohle, geröstetem Hafer und feuchtem Wollteppich. Und nach Geschichte. Sehr, sehr viel Geschichte.</div>
+        <p>Wir laufen die <strong>Royal Mile</strong> hinauf, vom Holyrood Palace bis zum Castle, durch enge <em>Closes</em> und über kopfgesteinpflasterte Höfe, in denen David Hume und Adam Smith einander einst auf den Füßen herumgestanden haben dürften. Über uns: <strong>Arthur's Seat</strong>, ein erloschener Vulkan mit Aussicht. Unter uns: Mary King's Close, eine eingemauerte Gasse, die der Pest entrissen wurde.</p>
+        <p>Abends erstes Pint, erste Pommes, erste Bestätigung, dass die nächste Woche keine Kalorienbilanz kennen wird.</p>
+      </div>
+      <div class="g-quilt reveal-stagger">
+        <div class="frame q-1"><img src="2026-04-25_001_Edinburgh_Altstadt.jpg" alt="" loading="lazy" /><span class="tag">Old Town</span></div>
+        <div class="frame q-2"><img src="2026-04-25_003_Edinburgh_Altstadt.jpg" alt="" loading="lazy" /></div>
+        <div class="frame q-3"><img src="2026-04-25_004_Edinburgh_Altstadt.jpg" alt="" loading="lazy" /></div>
+        <div class="frame q-4"><img src="2026-04-25_005_Edinburgh_Altstadt.jpg" alt="" loading="lazy" /></div>
+        <div class="frame q-2"><img src="2026-04-25_006_Edinburgh_Altstadt.jpg" alt="" loading="lazy" /><span class="tag">Royal Mile</span></div>
+      </div>
+    </div>
+
+    <div class="fact-row reveal-stagger">
+      <div class="factcard"><span class="kw">Lore · 01</span><h4>Auld Reekie</h4><p>Der Spitzname „Alte Räucherkammer" stammt aus dem 17. Jahrhundert, als sich der Holzkohle-Rauch von zigtausend Schornsteinen über der Altstadt zu einem permanenten Smog verdichtete.</p></div>
+      <div class="factcard"><span class="kw">Lore · 02</span><h4>Closes</h4><p>Die schmalen Gassen rechts und links der Royal Mile heißen <em>Closes</em>. Manche sind älter als jede Strophe von Robert Burns — und einige offiziell „<em>haunted</em>".</p></div>
+      <div class="factcard"><span class="kw">Lore · 03</span><h4>Castle Rock</h4><p>Das Edinburgh Castle thront auf einem 340 Millionen Jahre alten Vulkanstöpsel. Verteidigungstechnisch ungeschlagen seit etwa 1093.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── ETAPPE 1 ─────────── -->
+<section class="chapter" id="etappe-1">
+  <div class="container">
+    <div class="ch-head reveal">
+      <div class="ch-num">I</div>
+      <div class="ch-title">
+        <p class="eyebrow">26. April 2026 — Etappe Eins</p>
+        <h2>Milngavie nach <em>Drymen.</em></h2>
+      </div>
+      <div class="ch-meta"><b>30 km</b><span>+ 350 m · − 280 m</span><span>Lowlands · sanft</span></div>
+    </div>
+
+    <div class="ch-banner parallax reveal">
+      <img src="2026-04-26_001_Milngavie_WHW_Start.jpg" alt="West Highland Way Startbogen" data-speed="0.35" loading="lazy" />
+      <div class="overlay-text">
+        <h3>Der erste Schritt unter dem eisernen Bogen.</h3>
+        <div class="coord"><b>KM 0</b>Milngavie Town Square</div>
+      </div>
+    </div>
+
+    <div class="layout-prose reveal">
+      <div class="prose">
+        <p class="drop">Über dem Pflaster von Milngavie spannt sich ein schmiedeeiserner Bogen mit drei Worten: <strong>WEST HIGHLAND WAY</strong>. Wir stehen darunter wie zwei Schüler vor dem Klassenfoto und tun, als wäre das nichts Besonderes. Es ist natürlich etwas Besonderes.</p>
+        <p>Die ersten Kilometer führen durch Mugdock Country Park, vorbei an Erlenbruch und Birken, dann hinaus auf offene Schafsweide. Der Weg ist eben, das Wetter mild, der Optimismus ungebremst. Eine Holzfäller-Crew grüßt mit Sägelärm und Daumen hoch — die einzigen Menschen für zwei Stunden.</p>
+        <div class="pull">"Geht es immer so?" — "Nein. Es wird besser. Und schlimmer. Und besser."</div>
+        <p>Gegen Nachmittag erreichen wir die Felder vor <strong>Drymen</strong>. Das erste Pub ist nicht ausgeschildert, aber leicht zu finden — folge dem Tweed.</p>
+      </div>
+      <div class="g-edit reveal-stagger">
+        <div class="frame ar-4-3"><img src="2026-04-26_004_WHW_Milngavie_Drymen.jpg" alt="" loading="lazy" /></div>
+        <div class="col">
+          <div class="frame ar-3-2"><img src="2026-04-26_005_WHW_Milngavie_Drymen.jpg" alt="" loading="lazy" /></div>
+          <div class="frame ar-3-2"><img src="2026-04-26_009_WHW_Milngavie_Drymen.jpg" alt="" loading="lazy" /></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g-4 reveal-stagger" style="margin-top:14px">
+      <div class="frame ar-3-2"><img src="2026-04-26_006_WHW_Milngavie_Drymen.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-3-2"><img src="2026-04-26_007_WHW_Milngavie_Drymen.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-3-2"><img src="2026-04-26_011_WHW_Milngavie_Drymen.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-3-2"><img src="2026-04-26_013_WHW_Milngavie_Drymen.jpg" alt="" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── ETAPPE 2 ─────────── -->
+<section class="chapter" id="etappe-2" style="background:var(--moss-deep)">
+  <div class="container">
+    <div class="ch-head reveal">
+      <div class="ch-num">II</div>
+      <div class="ch-title">
+        <p class="eyebrow">27. April 2026 — Etappe Zwei</p>
+        <h2>An den <em>bonnie banks</em> entlang.</h2>
+      </div>
+      <div class="ch-meta"><b>22 km</b><span>+ 420 m · − 380 m</span><span>Conic Hill · Loch Lomond</span></div>
+    </div>
+
+    <div class="layout-prose reveal">
+      <div class="prose">
+        <p class="drop">Heute steht der <strong>Conic Hill</strong> auf dem Programm — der erste richtige Anstieg, knapp 360 Höhenmeter, und die Belohnung oben ist legendär: der Blick über den <strong>Loch Lomond</strong>, dessen Inselkette präzise auf der Highland Boundary Fault liegt. Geologie als Postkarte.</p>
+        <div class="pull">Loch Lomond hält den Rekord für die größte Süßwasseroberfläche Großbritanniens. 71 Quadratkilometer, 22 Inseln, ein Lied, das alle Welt mitsingen kann.</div>
+        <p>Hinab nach <strong>Balmaha</strong>, wo das <em>Oak Tree Inn</em> Cullen Skink serviert — eine geräucherte Schellfischsuppe mit Kartoffel und Sahne, die einen Wandertag rückwirkend rechtfertigt. Dann Ufer, Ufer, Ufer. Eichenwälder, Steinstrand, das Wasser leise gegen die Wurzeln klopfend.</p>
+      </div>
+      <div class="grid g-2 reveal-stagger">
+        <div class="frame ar-3-2 has-cap"><img src="2026-04-27_001_WHW_Drymen_Balmaha.jpg" alt="" loading="lazy" /><span class="cap">Aufstieg Conic Hill</span></div>
+        <div class="frame ar-3-2 has-cap"><img src="2026-04-27_005_WHW_Drymen_Balmaha.jpg" alt="" loading="lazy" /><span class="cap">Blick nach Norden</span></div>
+      </div>
+    </div>
+
+    <div class="grid reveal-stagger" style="grid-template-columns:repeat(6,1fr);grid-auto-rows:160px;gap:14px;margin-top:14px">
+      <div class="frame" style="grid-column:span 3;grid-row:span 2"><img src="2026-04-27_023_WHW_Loch_Lomond_Ostufer.jpg" alt="" loading="lazy" /><span class="tag">Loch Lomond</span></div>
+      <div class="frame" style="grid-column:span 3;grid-row:span 2"><img src="2026-04-27_024_WHW_Etappe2_Loch_Lomond.jpg" alt="" loading="lazy" /></div>
+      <div class="frame" style="grid-column:span 2"><img src="2026-04-27_006_WHW_Drymen_Balmaha.jpg" alt="" loading="lazy" /></div>
+      <div class="frame" style="grid-column:span 2"><img src="2026-04-27_011_WHW_Drymen_Balmaha.jpg" alt="" loading="lazy" /></div>
+      <div class="frame" style="grid-column:span 2"><img src="2026-04-27_019_WHW_Drymen_Balmaha.jpg" alt="" loading="lazy" /></div>
+    </div>
+
+    <div class="fact-row reveal-stagger">
+      <div class="factcard"><span class="kw">Geologie</span><h4>Highland Boundary Fault</h4><p>Genau hier knirschen Lowlands und Highlands aneinander. Der Conic Hill liegt auf einer Bruchlinie, die Schottland in zwei Welten teilt.</p></div>
+      <div class="factcard"><span class="kw">Pub-Stop</span><h4>Oak Tree Inn, Balmaha</h4><p>Seit 1750 ein Wirtshaus, heute der heimliche Mittelpunkt aller Etappen-2-Wanderer. Cullen Skink. Cask Ale. Holzbalken.</p></div>
+      <div class="factcard"><span class="kw">Wildtier</span><h4>Rotwild, Steinadler, Midges</h4><p>Drei Begegnungen kann man garantieren — eine davon will man wirklich nicht haben. <em>Midge</em> heißt Stechmücke. Und ja: sie hat Vorräte.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── ETAPPE 3 ─────────── -->
+<section class="chapter" id="etappe-3">
+  <div class="ch-banner parallax reveal">
+    <img src="2026-04-28_001_WHW_Loch_Lomond_Ostufer.jpg" alt="Pier am Loch Lomond" data-speed="0.4" loading="lazy" />
+    <div class="overlay-text">
+      <h3>"By yon bonnie banks…"</h3>
+      <div class="coord"><b>KM 76</b>Loch Lomond · Ostufer</div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="ch-head reveal">
+      <div class="ch-num">III</div>
+      <div class="ch-title">
+        <p class="eyebrow">28. April 2026 — Etappe Drei</p>
+        <h2>Rowardennan, <em>Felsenpfad</em>, Inverarnan.</h2>
+      </div>
+      <div class="ch-meta"><b>24 km</b><span>+ 720 m · − 690 m</span><span>technisch · langsam</span></div>
+    </div>
+
+    <div class="layout-prose reveal">
+      <div class="prose">
+        <p class="drop">Heute zeigt der Weg Charakter. Der Pfad zwischen Rowardennan und Inverarnan ist berüchtigt — kein klassisches Wandern mehr, sondern Klettern auf der Wurzel, Balancieren über Wurzelwerk, Robben unter umgestürzten Birken. <strong>Loch Lomond Felsenpfad</strong>: zehn Stunden für zwei Dutzend Kilometer.</p>
+        <div class="pull">Nicht die Distanz macht müde. Es ist das Konzentrationsdefizit der Wadenmuskulatur.</div>
+        <p>Belohnung: <strong>Inversnaid Falls</strong>, ein hundert Meter tiefer Wasserfall direkt am Pfad. Und das absurde Pub <strong>Drovers Inn</strong> in Inverarnan — seit 1705 in Betrieb, mit ausgestopften Schafsköpfen, schiefen Böden und einer Karte voller Haggis-Varianten, die jede ihre Berechtigung hat.</p>
+      </div>
+      <div class="g-edit reveal-stagger">
+        <div class="frame ar-4-3"><img src="2026-04-28_012_WHW_Loch_Lomond_Felsenpfad.png" alt="" loading="lazy" /><span class="tag">Felsenpfad</span></div>
+        <div class="col">
+          <div class="frame ar-3-2"><img src="2026-04-28_005_WHW_Rowardennan_Inverarnan.jpg" alt="" loading="lazy" /></div>
+          <div class="frame ar-3-2"><img src="2026-04-28_013_WHW_Rowardennan_Inverarnan.jpg" alt="" loading="lazy" /></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid reveal-stagger" style="grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px;margin-top:14px">
+      <div class="frame" style="grid-column:span 2;grid-row:span 2"><img src="2026-04-28_002_WHW_Loch_Lomond_Ostufer.jpg" alt="" loading="lazy" /></div>
+      <div class="frame"><img src="2026-04-28_006_WHW_Rowardennan_Inverarnan.jpg" alt="" loading="lazy" /></div>
+      <div class="frame"><img src="2026-04-28_017_WHW_Rowardennan_Inverarnan.jpg" alt="" loading="lazy" /></div>
+      <div class="frame"><img src="2026-04-28_018_WHW_Rowardennan_Inverarnan.jpg" alt="" loading="lazy" /></div>
+      <div class="frame"><img src="2026-04-28_022_WHW_Rowardennan_Inverarnan.jpg" alt="" loading="lazy" /></div>
+      <div class="frame" style="grid-column:span 2"><img src="2026-04-28_024_WHW_Rowardennan_Inverarnan.jpg" alt="" loading="lazy" /></div>
+      <div class="frame"><img src="2026-04-28_028_WHW_Rowardennan_Inverarnan.jpg" alt="" loading="lazy" /></div>
+      <div class="frame"><img src="2026-04-28_014_WHW_Rowardennan_Inverarnan.jpg" alt="" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── ETAPPE 4 ─────────── -->
+<section class="chapter" id="etappe-4" style="background:var(--moss-deep)">
+  <div class="container">
+    <div class="ch-head reveal">
+      <div class="ch-num">IV</div>
+      <div class="ch-title">
+        <p class="eyebrow">29. April 2026 — Etappe Vier</p>
+        <h2>Glen Falloch, <em>Tyndrum</em>, Bridge of Orchy.</h2>
+      </div>
+      <div class="ch-meta"><b>34 km</b><span>+ 560 m · − 410 m</span><span>Wide open · Highland Pass</span></div>
+    </div>
+
+    <div class="layout-prose reveal">
+      <div class="prose">
+        <p class="drop">Heute öffnet sich die Welt. Aus dem dichten Eichenwald des Ufers tritt man in den <strong>Glen Falloch</strong>: ein weiter, U-förmiger Trog, glazial geschliffen, voller Wasserfälle, durchzogen vom <em>River Falloch</em>. Schafe, Felsen, das gelegentliche Eisenbahnviadukt der West Highland Line. Es riecht nach Torf und Lärchennadeln.</p>
+        <div class="pull">Tyndrum hat dreißig Einwohner, zwei Tankstellen und das beste Fish &amp; Chips der gesamten Strecke. Don't @ me.</div>
+        <p>Auf dem Plateau hinter Tyndrum, mit Blick auf <strong>Beinn Dorain</strong> — dem perfekt kegelförmigen Berg, der die Landschaft dominiert wie ein gut gesetztes Ausrufezeichen — erreichen wir <strong>Bridge of Orchy</strong>. Eine Steinbrücke aus dem 18. Jahrhundert, ein Bahnhof, ein Hotel. Mehr braucht es nicht.</p>
+      </div>
+      <div class="grid g-2 reveal-stagger">
+        <div class="frame ar-3-2 has-cap"><img src="2026-04-29_015_WHW_Tyndrum_Aussicht.jpg" alt="" loading="lazy" /><span class="cap">Beinn Dorain</span><span class="tag">Tyndrum</span></div>
+        <div class="frame ar-3-2 has-cap"><img src="2026-04-29_008_WHW_Glen_Falloch_Crianlarich.jpg" alt="" loading="lazy" /><span class="cap">Glen Falloch</span></div>
+      </div>
+    </div>
+
+    <div class="grid g-4 reveal-stagger" style="margin-top:14px">
+      <div class="frame ar-3-2"><img src="2026-04-29_005_WHW_Rowardennan_Inverarnan.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-3-2"><img src="2026-04-29_012_WHW_Glen_Falloch_Crianlarich.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-3-2"><img src="2026-04-29_013_WHW_Glen_Falloch_Crianlarich.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-3-2"><img src="2026-04-29_014_WHW_Glen_Falloch_Crianlarich.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-3-2"><img src="2026-04-29_017_WHW_Glen_Falloch_Crianlarich.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-3-2"><img src="2026-04-29_018_WHW_Glen_Falloch_Crianlarich.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-3-2"><img src="2026-04-29_019_WHW_Glen_Falloch_Crianlarich.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-3-2"><img src="2026-04-29_021_WHW_Tyndrum_Bridge_of_Orchy.jpg" alt="" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── ETAPPE 5 ─────────── -->
+<section class="chapter" id="etappe-5">
+  <div class="ch-banner parallax reveal">
+    <img src="2026-04-30_001_WHW_Etappe5_Rannoch_Moor.jpg" alt="Rannoch Moor Berg" data-speed="0.45" loading="lazy" />
+    <div class="overlay-text">
+      <h3>"Last great wilderness."</h3>
+      <div class="coord"><b>KM 142</b>Rannoch Moor · 305 m ü. NN</div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="ch-head reveal">
+      <div class="ch-num">V</div>
+      <div class="ch-title">
+        <p class="eyebrow">30. April 2026 — Etappe Fünf</p>
+        <h2>Rannoch Moor &amp; <em>Devil's Staircase.</em></h2>
+      </div>
+      <div class="ch-meta"><b>32 km</b><span>+ 920 m · − 1 100 m</span><span>Hochmoor · Pass · Steile Abfahrt</span></div>
+    </div>
+
+    <div class="layout-prose reveal">
+      <div class="prose">
+        <p class="drop">Der König unter den Etappen. <strong>Rannoch Moor</strong>, fünfzig Quadratmeilen Hochmoor, von der letzten Eiszeit zurückgelassen wie ein vergessenes Kunstwerk. Keine Bäume. Wenige Wege. Wasser, Stein, Moos und Wind. Man läuft drei Stunden, ohne dass sich der Horizont nennenswert verschiebt — ein meditatives Phänomen, das die Schotten <em>thin places</em> nennen: Orte, an denen Himmel und Erde dünn aneinander geraten.</p>
+        <div class="pull">Glencoe — das blutige Tal. 1692 wurden hier achtunddreißig MacDonalds von Truppen ermordet, denen sie zwei Wochen lang Quartier gewährt hatten. Die Berge wissen das.</div>
+        <p>Vorbei am <strong>Kingshouse Hotel</strong>, einem der ältesten Inns Schottlands (seit 1746), und hinauf zur <strong>Devil's Staircase</strong> — 259 Höhenmeter in groben Steinstufen. Auf dem Pass: Wind, Schnee, ein Blick zurück auf Glen Coe, der einem die Sprache nimmt. Abstieg nach <strong>Kinlochleven</strong> — ein Dorf am Meeresarm, einst Aluminium-Schmelze, heute Wanderer-Ruhepol.</p>
+      </div>
+      <div class="grid g-2 reveal-stagger">
+        <div class="frame ar-3-2 has-cap"><img src="2026-04-30_003_WHW_Kingshouse_Kinlochleven.jpg" alt="" loading="lazy" /><span class="tag">Kingshouse</span><span class="cap">Inn seit 1746</span></div>
+        <div class="frame ar-3-2 has-cap"><img src="2026-04-30_009_WHW_Kingshouse_Kinlochleven.jpg" alt="" loading="lazy" /><span class="cap">Glen Coe</span></div>
+      </div>
+    </div>
+
+    <div class="grid reveal-stagger" style="grid-template-columns:repeat(6,1fr);grid-auto-rows:160px;gap:14px;margin-top:14px">
+      <div class="frame" style="grid-column:span 4;grid-row:span 2"><img src="2026-04-30_018_WHW_Kingshouse_Kinlochleven.jpg" alt="" loading="lazy" /><span class="tag">Devil's Staircase</span></div>
+      <div class="frame" style="grid-column:span 2"><img src="2026-04-30_005_WHW_Kingshouse_Kinlochleven.jpg" alt="" loading="lazy" /></div>
+      <div class="frame" style="grid-column:span 2"><img src="2026-04-30_008_WHW_Kingshouse_Kinlochleven.jpg" alt="" loading="lazy" /></div>
+      <div class="frame" style="grid-column:span 2"><img src="2026-04-30_011_WHW_Kingshouse_Kinlochleven.jpg" alt="" loading="lazy" /></div>
+      <div class="frame" style="grid-column:span 2"><img src="2026-04-30_016_WHW_Kingshouse_Kinlochleven.jpg" alt="" loading="lazy" /></div>
+      <div class="frame" style="grid-column:span 3"><img src="2026-04-30_020_WHW_Kingshouse_Kinlochleven.jpg" alt="" loading="lazy" /></div>
+      <div class="frame" style="grid-column:span 3"><img src="2026-04-30_021_WHW_Kingshouse_Kinlochleven.jpg" alt="" loading="lazy" /></div>
+      <div class="frame" style="grid-column:span 2"><img src="2026-04-30_025_WHW_Kingshouse_Kinlochleven.jpg" alt="" loading="lazy" /></div>
+      <div class="frame" style="grid-column:span 2"><img src="2026-04-30_026_WHW_Kingshouse_Kinlochleven.jpg" alt="" loading="lazy" /></div>
+      <div class="frame" style="grid-column:span 2"><img src="2026-04-30_027_WHW_Kingshouse_Kinlochleven.jpg" alt="" loading="lazy" /></div>
+    </div>
+
+    <div class="fact-row reveal-stagger">
+      <div class="factcard"><span class="kw">Mythos</span><h4>Massaker von Glencoe</h4><p>Im Februar 1692 wurden Mitglieder des Clans MacDonald von Truppen unter Robert Campbell getötet, denen sie traditionelle Highland-Gastfreundschaft gewährt hatten. Das Tal trägt diesen Schmerz bis heute mit Würde.</p></div>
+      <div class="factcard"><span class="kw">Geographie</span><h4>Rannoch Moor</h4><p>50 mi² unberührtes Hochmoor, einer der ungestörtesten Lebensräume Europas. Hier nisten Steinadler. Hier verlaufen sich Geocacher. Hier kommt keine Drohne weit.</p></div>
+      <div class="factcard"><span class="kw">Aufstieg</span><h4>Devil's Staircase</h4><p>259 Höhenmeter über 1,3 km, gebaut 1750 von General Caulfeild's Soldaten. Der Name ist Programm. Oben: das berühmteste Panorama des Weges.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── FORT WILLIAM ─────────── -->
+<section class="chapter" id="fort-william" style="background:var(--moss-deep)">
+  <div class="container">
+    <div class="ch-head reveal">
+      <div class="ch-num">VI</div>
+      <div class="ch-title">
+        <p class="eyebrow">1. — 2. Mai 2026 — Finale</p>
+        <h2>Letzte 23 km. <em>Fort William.</em></h2>
+      </div>
+      <div class="ch-meta"><b>23 km</b><span>+ 540 m · − 590 m</span><span>Ben Nevis · Loch Linnhe</span></div>
+    </div>
+
+    <div class="layout-prose reveal">
+      <div class="prose">
+        <p class="drop">Über die Lairigmor — den „großen Pass" — und durch ein verlassenes Hochtal mit Ruinen von <em>shielings</em>, alten Sommerweide-Hütten. Dann hinunter durch Birkenwald, bis am Horizont <strong>Ben Nevis</strong> auftaucht. 1 345 Meter, höchster Berg Großbritanniens. Wolken am Gipfel. Natürlich.</p>
+        <div class="pull">Es gibt ein Schild in Fort William: "WEST HIGHLAND WAY · 96 MILES". Daneben eine Bronzestatue eines erschöpften Wanderers. Wir verstehen ihn jetzt.</div>
+        <p>Wir gehen die letzten Kilometer langsam — nicht weil wir müde wären (das auch), sondern weil das Ankommen länger dauern soll als das Weitergehen. Am <strong>Loch Linnhe</strong>, einem Meeresarm, der bei Flut schmeckt wie der Atlantik, gönnen wir uns einen Tag Pause. Dann das Bild, auf das wir die ganze Zeit hingelaufen sind: zwei Gläser, zwei Bärte, ein <em>Slàinte</em>.</p>
+      </div>
+      <div class="grid g-3 reveal-stagger">
+        <div class="frame ar-2-3 has-cap"><img src="2026-04-30_029_WHW_Kinlochleven_FortWilliam.jpg" alt="" loading="lazy" /><span class="cap">Lairigmor</span></div>
+        <div class="frame ar-2-3 has-cap"><img src="2026-05-01_001_Fort_William_Loch_Linnhe.jpg" alt="" loading="lazy" /><span class="tag">Ben Nevis</span><span class="cap">1 345 m</span></div>
+        <div class="frame ar-2-3 has-cap"><img src="2026-05-01_002_Fort_William_Loch_Linnhe.jpg" alt="" loading="lazy" /><span class="cap">Loch Linnhe</span></div>
+      </div>
+    </div>
+
+    <div class="grid g-4 reveal-stagger" style="margin-top:14px">
+      <div class="frame ar-1"><img src="2026-04-30_030_WHW_Kinlochleven_FortWilliam.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-1"><img src="2026-04-30_031_WHW_Kinlochleven_FortWilliam.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-1"><img src="2026-04-30_032_WHW_Kinlochleven_FortWilliam.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-1"><img src="2026-05-01_003_Fort_William_Loch_Linnhe.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-1"><img src="2026-05-02_001_Fort_William_Loch_Linnhe.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-1"><img src="2026-05-02_002_Fort_William_Loch_Linnhe.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-1"><img src="2026-05-02_003_Fort_William_Loch_Linnhe.jpg" alt="" loading="lazy" /></div>
+      <div class="frame ar-1"><img src="2026-05-02_005_Fort_William_Loch_Linnhe.jpg" alt="" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── OUTRO ─────────── -->
+<section class="outro" id="outro">
+  <div class="outro-inner">
+    <p class="eyebrow reveal">2. Mai 2026 — Fort William</p>
+    <h2 class="reveal" style="margin-top:14px">Ziel <em>erreicht.</em></h2>
+    <p class="reveal">Neun Tage. Sieben Etappen. Hundertvierundfünfzig Kilometer. Drei Paar Wandersocken aufgebraucht. Ein schottischer Frühling, der vier Jahreszeiten in acht Stunden lieferte. Und das Wissen, dass der nächste Weg schon irgendwo anfängt — vermutlich am Rand einer anderen kleinen Stadt mit einem Bogen aus Schmiedeeisen.</p>
+    <div class="toast reveal" style="transition-delay:.2s">Slàinte mhath!<span>Auf gute Gesundheit · gàidhlig</span></div>
+  </div>
+</section>
+
+<!-- ─────────── FOOTER ─────────── -->
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <h5>West Highland Way · 2026</h5>
+        <p>Ein privates Reisetagebuch zweier Freunde, die im Frühling 2026 von Milngavie nach Fort William liefen. 142 Fotos, 91 davon ausgewählt, eine Geschichte. Mit Dank an die schottische Wettervorhersage, die wir konsequent ignoriert haben.</p>
+      </div>
+      <div>
+        <h5>Kapitel</h5>
+        <ul>
+          <li><a href="#prolog">Prolog · Anreise</a></li>
+          <li><a href="#edinburgh">Edinburgh</a></li>
+          <li><a href="#etappe-1">Etappe I — Drymen</a></li>
+          <li><a href="#etappe-2">Etappe II — Loch Lomond</a></li>
+          <li><a href="#etappe-3">Etappe III — Inverarnan</a></li>
+          <li><a href="#etappe-4">Etappe IV — Bridge of Orchy</a></li>
+          <li><a href="#etappe-5">Etappe V — Rannoch</a></li>
+          <li><a href="#fort-william">Finale — Fort William</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Schottland · Glossar</h5>
+        <ul>
+          <li><em>Loch</em> · See</li>
+          <li><em>Glen</em> · Tal</li>
+          <li><em>Ben</em> · Berg</li>
+          <li><em>Bonnie</em> · schön</li>
+          <li><em>Slàinte</em> · Prost</li>
+          <li><em>Auld Reekie</em> · Edinburgh</li>
+          <li><em>Midge</em> · die Stechmücke</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 · Privates Tagebuch · Westhighlandway.Fotos</span>
+      <span>Made with peat smoke &amp; pixels · 56° N</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // sticky nav state
+  const nav = document.getElementById('nav');
+  const progress = document.getElementById('progress');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (window.scrollY / Math.max(h,1) * 100) + '%';
+    // parallax
+    document.querySelectorAll('.parallax img').forEach(img => {
+      const rect = img.parentElement.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      const speed = parseFloat(img.dataset.speed || '0.3');
+      const offset = (rect.top - window.innerHeight) * speed;
+      img.style.transform = `translateY(${offset * -0.4}px) scale(1.12)`;
+    });
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // burger
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('navMenu');
+  burger?.addEventListener('click', () => menu.classList.toggle('open'));
+  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // section highlight in nav
+  const links = menu.querySelectorAll('a[href^="#"]');
+  const targets = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const linkByHash = new Map(Array.from(links).map(a => [a.getAttribute('href').slice(1), a]));
+  const navObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        linkByHash.get(e.target.id)?.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  targets.forEach(t => navObs.observe(t));
+
+  // reveal on scroll
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => revealObs.observe(el));
+
+  // smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const t = document.querySelector(id);
+        if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+      }
+    });
+  });
+</script>
+</body>
+</html>
