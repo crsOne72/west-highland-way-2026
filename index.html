@@ -261,10 +261,11 @@
   .lb-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
   .lb-chrome{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease .18s}
   .lightbox.open .lb-chrome{opacity:1}
-  .lb-close{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));width:48px;height:48px;background:rgba(11,15,12,.7);border:1px solid rgba(201,168,76,.4);color:var(--gold-soft);font-family:'Fraunces',serif;font-size:26px;line-height:1;cursor:pointer;border-radius:50%;display:grid;place-items:center;pointer-events:auto;transition:background .2s,transform .35s cubic-bezier(.2,.7,.2,1)}
+  .lb-close{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));width:48px;height:48px;background:rgba(11,15,12,.7);border:1px solid rgba(201,168,76,.4);color:var(--gold-soft);font-family:'Fraunces',serif;font-size:26px;line-height:1;cursor:pointer;border-radius:50%;display:grid;place-items:center;pointer-events:none;transition:background .2s,transform .35s cubic-bezier(.2,.7,.2,1)}
+  .lightbox.open .lb-close,.lightbox.open .lb-nav{pointer-events:auto}
   .lb-close:hover{background:rgba(201,168,76,.18);transform:rotate(90deg)}
   .lb-hint{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.22em;color:var(--ink-dim);text-transform:uppercase;text-align:center;padding:0 20px}
-  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;background:rgba(11,15,12,.7);border:1px solid rgba(201,168,76,.4);color:var(--gold-soft);font-family:'Fraunces',serif;font-size:22px;cursor:pointer;border-radius:50%;display:grid;place-items:center;pointer-events:auto;transition:background .2s,transform .25s}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;background:rgba(11,15,12,.7);border:1px solid rgba(201,168,76,.4);color:var(--gold-soft);font-family:'Fraunces',serif;font-size:22px;cursor:pointer;border-radius:50%;display:grid;place-items:center;pointer-events:none;transition:background .2s,transform .25s}
   .lb-nav:hover{background:rgba(201,168,76,.18)}
   .lb-prev{left:max(20px,env(safe-area-inset-left))}
   .lb-next{right:max(20px,env(safe-area-inset-right))}
@@ -461,7 +462,7 @@
       <a href="#etappe-2">II · Lomond</a>
       <a href="#etappe-3">III · Inverarnan</a>
       <a href="#etappe-4">IV · Orchy</a>
-      <a href="#exkurs">§ Whisky</a>
+      <a href="#exkurs" style="color:var(--gold-soft)">Whisky &amp; Kulinarik</a>
       <a href="#etappe-5">V · Rannoch</a>
       <a href="#fort-william">Ziel</a>
     </div>
