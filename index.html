@@ -2,9 +2,17 @@
 <html lang="de">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#0b0f0c" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>West Highland Way — 154 km durch die schottischen Highlands · April 2026</title>
 <meta name="description" content="Ein Reisetagebuch vom West Highland Way. Sieben Etappen von Milngavie bis Fort William durch Loch Lomond, Rannoch Moor und Glen Coe." />
+<meta property="og:title" content="West Highland Way — Reisetagebuch · April 2026" />
+<meta property="og:description" content="154 km, 7 Etappen, 2 Freunde. Von Milngavie bis Fort William durch Schottlands Highlands." />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="2026-04-30_001_WHW_Etappe5_Rannoch_Moor.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Inter:wght@300..700&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet" />
@@ -244,6 +252,159 @@
 
   /* progress */
   .progress{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0;z-index:60;transition:width .12s linear}
+
+  /* ─────────────────────────────────────────────────
+     MOBILE — comprehensive small-screen pass (≤640px)
+     ───────────────────────────────────────────────── */
+  @media (max-width:640px){
+    body{font-size:15px}
+    .container{padding:0 18px}
+
+    /* nav */
+    .nav-inner{height:58px}
+    .brand{font-size:14.5px;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .brand-mark{width:26px;height:26px;font-size:11px;flex-shrink:0}
+    .brand .yr{display:none}
+    .nav-menu{top:58px;padding:8px}
+    .nav-menu a{padding:14px 12px;font-size:14px;letter-spacing:.04em;border-bottom:1px solid var(--line-soft)}
+    .nav-menu a:last-child{border-bottom:none}
+    .burger{width:40px;height:40px}
+
+    /* hero */
+    .hero{min-height:92svh;padding-bottom:0}
+    .hero-meta{top:74px;font-size:9.5px;letter-spacing:.22em;gap:10px;padding:0 18px}
+    .hero-meta .sep{display:none}
+    .hero-content{grid-template-columns:1fr;gap:18px;padding:0 18px;padding-bottom:96px}
+    .hero-title{font-size:clamp(56px,16vw,82px);line-height:.9}
+    .hero-tagline{font-size:13px;line-height:1.55;max-width:100%;text-align:left}
+    .hero-tagline strong{font-size:10.5px;letter-spacing:.16em;margin-bottom:6px}
+    .hero-stats-inner{padding:14px 18px;gap:8px 14px;grid-template-columns:repeat(2,1fr)}
+    .stat .k{font-size:17px}
+    .stat .l{font-size:8.5px;letter-spacing:.14em}
+
+    /* intro */
+    .intro{padding:72px 0}
+    .intro-grid{gap:32px}
+    .intro-lede{font-size:24px;line-height:1.2}
+    .intro-body{font-size:15px;line-height:1.65}
+    .gaelic{font-size:16px;margin:18px 0;padding-left:12px}
+    .gaelic span{font-size:10px}
+
+    /* route */
+    .route{padding:60px 0}
+    .route-head{margin-bottom:28px;gap:14px}
+    .route-head h2{font-size:36px}
+    .route-rail{grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+    .stop{padding:20px 14px;border-bottom:1px solid var(--line-soft)}
+    .stop:nth-child(2n){border-right:none}
+    .stop .dot{left:14px;width:6px;height:6px}
+    .stop .km{font-size:9.5px;margin-bottom:10px}
+    .stop .name{font-size:13px;line-height:1.3}
+    .stop .date{font-size:9.5px}
+
+    /* chapter */
+    .chapter{padding:64px 0}
+    .ch-head{grid-template-columns:1fr;gap:12px;margin-bottom:32px}
+    .ch-num{font-size:88px;line-height:.85}
+    .ch-title h2{font-size:38px;line-height:1}
+    .ch-title .eyebrow::before{width:24px}
+    .ch-meta{flex-direction:row;flex-wrap:wrap;gap:6px 18px;text-align:left;min-width:0;font-size:10px;letter-spacing:.16em;padding-top:8px;border-top:1px solid var(--line-soft);margin-top:4px}
+    .ch-meta b{font-size:20px;width:100%;margin-bottom:4px}
+
+    /* prose / pull / drop-cap */
+    .layout-prose{gap:28px}
+    .layout-prose .prose{font-size:15px;line-height:1.65}
+    .layout-prose .prose .drop::first-letter{font-size:48px;padding:6px 10px 0 0}
+    .pull{font-size:20px;margin:22px 0;padding:6px 0 6px 14px;line-height:1.3}
+
+    /* banners */
+    .ch-banner{height:56vh;min-height:360px;margin-bottom:36px}
+    .ch-banner .overlay-text{flex-direction:column;align-items:flex-start;gap:10px;bottom:36px;left:18px;right:18px}
+    .ch-banner .overlay-text h3{font-size:24px;line-height:1.1;max-width:90%}
+    .ch-banner .overlay-text .coord{text-align:left;font-size:10px;letter-spacing:.14em}
+    .ch-banner .overlay-text .coord b{font-size:11px}
+
+    /* photo grids — collapse to 2 cols across the board */
+    .grid{gap:8px}
+    .g-2,.g-3,.g-4,.g-edit{grid-template-columns:repeat(2,1fr);gap:8px}
+    .g-edit{grid-template-columns:1fr}
+    .g-edit .col{gap:8px}
+    .g-quilt{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px;gap:8px}
+    .q-1,.q-4{grid-column:span 2;grid-row:span 1}
+    .q-2,.q-3{grid-column:span 1;grid-row:span 1}
+
+    /* override the inline-style mosaic grids in chapters 2, 3, 5 */
+    .chapter .grid[style*="repeat(6,1fr)"],
+    .chapter .grid[style*="repeat(4,1fr)"]{
+      grid-template-columns:repeat(2,1fr) !important;
+      grid-auto-rows:180px !important;
+      gap:8px !important;
+    }
+    .chapter .grid[style*="repeat(6,1fr)"] > .frame,
+    .chapter .grid[style*="repeat(4,1fr)"] > .frame{
+      grid-column:span 1 !important;
+      grid-row:span 1 !important;
+    }
+    .chapter .grid[style*="repeat(6,1fr)"] > .frame:first-child,
+    .chapter .grid[style*="repeat(4,1fr)"] > .frame:first-child{
+      grid-column:span 2 !important;
+      grid-row:span 2 !important;
+    }
+
+    /* captions/tags – tighter */
+    .frame .tag{top:8px;left:8px;font-size:9px;padding:4px 7px;letter-spacing:.14em}
+    .frame.has-cap .cap{left:12px;right:12px;bottom:10px;font-size:10px;letter-spacing:.14em}
+
+    /* fact cards */
+    .fact-row{grid-template-columns:1fr;gap:10px;margin-top:32px}
+    .factcard{padding:22px}
+    .factcard h4{font-size:19px}
+    .factcard p{font-size:13.5px}
+
+    /* outro */
+    .outro{padding:80px 0}
+    .outro h2{font-size:60px}
+    .outro p{font-size:15px;line-height:1.65}
+    .toast{font-size:18px;padding:18px 22px}
+    .toast span{font-size:9px}
+
+    /* footer */
+    footer{padding:48px 0 32px}
+    .foot{gap:32px}
+    .foot p,.foot li{font-size:13px}
+    .foot-bot{font-size:10px;letter-spacing:.14em;flex-direction:column;gap:6px;align-items:flex-start}
+
+    /* perf — kill heavy continuous animations on small screens */
+    .hero-bg img{animation-duration:40s}
+    .mist{display:none}
+
+    /* iOS safe-area: notch + home indicator */
+    .container,.nav-inner,.hero-stats-inner{
+      padding-left:max(18px,env(safe-area-inset-left));
+      padding-right:max(18px,env(safe-area-inset-right));
+    }
+    .hero-stats-inner{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+    .hero-content{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  }
+
+  /* ─── touch devices: always show captions, no hover effects ─── */
+  @media (hover:none){
+    .frame.has-cap .cap{opacity:1;transform:none}
+    .frame::after{opacity:.55}
+    .frame:hover img{transform:none}
+    .frame:hover::after{opacity:.55}
+    .nav-menu a::after{display:none}
+    .nav-menu a:active{color:var(--gold)}
+  }
+
+  /* very small phones <380 — guarantee no horizontal overflow */
+  @media (max-width:380px){
+    .hero-title{font-size:54px}
+    .ch-title h2{font-size:32px}
+    .outro h2{font-size:48px}
+    .route-head h2{font-size:30px}
+    .intro-lede{font-size:22px}
+  }
 </style>
 </head>
 <body>
@@ -255,7 +416,7 @@
   <div class="container nav-inner">
     <a href="#top" class="brand">
       <span class="brand-mark">W</span>
-      <span>West Highland Way<span style="color:var(--ink-dim);font-style:italic"> · 2026</span></span>
+      <span>West Highland Way<span class="yr" style="color:var(--ink-dim);font-style:italic"> · 2026</span></span>
     </a>
     <div class="nav-menu" id="navMenu">
       <a href="#prolog">Prolog</a>
@@ -722,20 +883,28 @@
 </footer>
 
 <script>
-  // sticky nav state
+  // sticky nav state + scroll-driven effects (rAF throttled)
   const nav = document.getElementById('nav');
   const progress = document.getElementById('progress');
+  const isTouch = matchMedia('(hover:none)').matches || matchMedia('(max-width:640px)').matches;
+  const parallaxImgs = isTouch ? [] : Array.from(document.querySelectorAll('.parallax img'));
+  let ticking = false;
   const onScroll = () => {
-    nav.classList.toggle('scrolled', window.scrollY > 30);
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (window.scrollY / Math.max(h,1) * 100) + '%';
-    // parallax
-    document.querySelectorAll('.parallax img').forEach(img => {
-      const rect = img.parentElement.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-      const speed = parseFloat(img.dataset.speed || '0.3');
-      const offset = (rect.top - window.innerHeight) * speed;
-      img.style.transform = `translateY(${offset * -0.4}px) scale(1.12)`;
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      nav.classList.toggle('scrolled', window.scrollY > 30);
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (window.scrollY / Math.max(h,1) * 100) + '%';
+      const vh = window.innerHeight;
+      for (const img of parallaxImgs) {
+        const rect = img.parentElement.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > vh) continue;
+        const speed = parseFloat(img.dataset.speed || '0.3');
+        const offset = (rect.top - vh) * speed;
+        img.style.transform = `translateY(${offset * -0.4}px) scale(1.12)`;
+      }
+      ticking = false;
     });
   };
   window.addEventListener('scroll', onScroll, {passive:true});
