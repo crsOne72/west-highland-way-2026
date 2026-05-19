@@ -118,7 +118,7 @@
   .route-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px;margin-bottom:60px}
   .route-head h2{margin:0;font-size:clamp(36px,5vw,72px);font-family:'Fraunces',serif;font-weight:300;letter-spacing:-.02em;line-height:1}
   .route-head h2 em{font-style:italic;color:var(--gold-soft)}
-  .route-rail{position:relative;display:grid;grid-template-columns:repeat(9,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .route-rail{position:relative;display:grid;grid-template-columns:repeat(10,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .route-rail::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 16px)}
   .stop{padding:36px 14px;border-right:1px solid var(--line-soft);position:relative;transition:background .4s}
   .stop:last-child{border-right:none}
@@ -252,6 +252,42 @@
 
   /* progress */
   .progress{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0;z-index:60;transition:width .12s linear}
+
+  /* ─────── lightbox · click-to-zoom FLIP animation ─────── */
+  .frame img{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(8,11,9,0);backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0);pointer-events:none;opacity:0;transition:opacity .35s ease,backdrop-filter .35s ease,background-color .35s ease}
+  .lightbox.open{pointer-events:auto;opacity:1;background:rgba(6,9,7,.94);backdrop-filter:blur(16px) saturate(.9);-webkit-backdrop-filter:blur(16px) saturate(.9)}
+  .lb-img-wrap{position:fixed;display:block;overflow:hidden;background:#000;will-change:top,left,width,height;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(201,168,76,.16)}
+  .lb-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+  .lb-chrome{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease .18s}
+  .lightbox.open .lb-chrome{opacity:1}
+  .lb-close{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));width:48px;height:48px;background:rgba(11,15,12,.7);border:1px solid rgba(201,168,76,.4);color:var(--gold-soft);font-family:'Fraunces',serif;font-size:26px;line-height:1;cursor:pointer;border-radius:50%;display:grid;place-items:center;pointer-events:auto;transition:background .2s,transform .35s cubic-bezier(.2,.7,.2,1)}
+  .lb-close:hover{background:rgba(201,168,76,.18);transform:rotate(90deg)}
+  .lb-hint{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.22em;color:var(--ink-dim);text-transform:uppercase;text-align:center;padding:0 20px}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;background:rgba(11,15,12,.7);border:1px solid rgba(201,168,76,.4);color:var(--gold-soft);font-family:'Fraunces',serif;font-size:22px;cursor:pointer;border-radius:50%;display:grid;place-items:center;pointer-events:auto;transition:background .2s,transform .25s}
+  .lb-nav:hover{background:rgba(201,168,76,.18)}
+  .lb-prev{left:max(20px,env(safe-area-inset-left))}
+  .lb-next{right:max(20px,env(safe-area-inset-right))}
+  .lb-counter{position:absolute;top:max(20px,env(safe-area-inset-top));left:max(20px,env(safe-area-inset-right));font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--ink-dim);text-transform:uppercase;padding:14px 0}
+  .lb-counter b{color:var(--gold-soft);font-weight:400}
+  @media (max-width:640px){
+    .lb-close{width:42px;height:42px;font-size:22px}
+    .lb-nav{width:42px;height:42px;font-size:18px}
+    .lb-hint{font-size:9.5px;letter-spacing:.18em}
+  }
+
+  /* ─── exkurs (whisky / kulinarik) ─── */
+  .exkurs-divider{display:flex;align-items:center;gap:24px;margin:clamp(60px,9vh,100px) 0 32px;font-family:'Fraunces',serif;font-weight:300;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.015em;line-height:1}
+  .exkurs-divider em{font-style:italic;color:var(--gold-soft)}
+  .exkurs-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+  .dram-card{border:1px solid var(--line);padding:28px;position:relative;display:flex;flex-direction:column;gap:10px;background:linear-gradient(160deg,rgba(201,168,76,.05),transparent 60%);transition:border-color .3s,transform .4s}
+  .dram-card:hover{border-color:rgba(201,168,76,.5);transform:translateY(-2px)}
+  .dram-card .yr{position:absolute;top:18px;right:24px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);letter-spacing:.22em}
+  .dram-card h4{margin:0;font-family:'Fraunces',serif;font-weight:400;font-size:28px;letter-spacing:-.01em;line-height:1}
+  .dram-card .loc{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-dim);letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+  .dram-card p{margin:0;font-size:14px;line-height:1.65;color:var(--ink-dim)}
+  .dram-card .nose{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .dram-card .nose span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);border:1px solid rgba(201,168,76,.3);padding:4px 8px;border-radius:99px}
 
   /* ─────────────────────────────────────────────────
      MOBILE — comprehensive small-screen pass (≤640px)
@@ -425,6 +461,7 @@
       <a href="#etappe-2">II · Lomond</a>
       <a href="#etappe-3">III · Inverarnan</a>
       <a href="#etappe-4">IV · Orchy</a>
+      <a href="#exkurs">§ Whisky</a>
       <a href="#etappe-5">V · Rannoch</a>
       <a href="#fort-william">Ziel</a>
     </div>
@@ -474,8 +511,9 @@
     <div class="reveal" style="transition-delay:.15s">
       <p class="eyebrow">Vorwort</p>
       <div class="intro-body" style="margin-top:18px">
-        <p>Wir starten in <strong>Milngavie</strong>, einem Vorort am Rand Glasgows, dessen Name auf Englisch ungefähr wie „<em>Mull-Guy</em>" ausgesprochen wird — das gälische Erbe verlangt Demut schon vor dem ersten Schritt. Von dort folgen wir der weißen Distel auf braunem Holzpfeil hinauf in die <strong>Lowlands</strong>, hinein in die <strong>Trossachs</strong>, am östlichen Ufer des <strong>Loch Lomond</strong> entlang und schließlich über das <strong>Rannoch Moor</strong> bis nach <strong>Fort William</strong>.</p>
-        <p>Dieses Tagebuch dokumentiert die Reise vom 24. April bis zum 2. Mai 2026 — Foto für Foto, Etappe für Etappe, Bier für Bier.</p>
+        <p>Wir starten in <strong>Milngavie</strong>, einem Vorort am Rand Glasgows, dessen Name auf Englisch ungefähr wie „<em>Mull-Guy</em>" ausgesprochen wird — das gälische Erbe verlangt Demut schon vor dem ersten Schritt. Von dort folgen wir der weißen <strong>Distel auf braunem Holzpfeil</strong> hinauf in die <em>Lowlands</em>, hinein in die <em>Trossachs</em>, am östlichen Ufer des <strong>Loch Lomond</strong> entlang, über die alte Militärstraße von General Caulfeild aus dem 18. Jahrhundert, durch <strong>Glen Falloch</strong>, über das <strong>Rannoch Moor</strong> und schließlich vorbei am Fuß des <strong>Ben Nevis</strong> bis nach <strong>Fort William</strong>.</p>
+        <p>Der Weg ist erstaunlich genau neunundvierzig Jahre alt — am 6. Oktober 1980 als erster Long Distance Route Schottlands eröffnet. Seine Markierung: eine sechseckige, weiße Distel. Sein Versprechen: pro Tag mindestens einmal alle vier Jahreszeiten.</p>
+        <p>Dieses Tagebuch dokumentiert unsere Reise vom 24. April bis zum 2. Mai 2026 — Foto für Foto, Etappe für Etappe, Pint für Pint. Es ist kein Wanderführer. Es ist ein Liebesbrief an ein Land, das einen mit dem Wetter verprügelt und dann mit Whisky und Cullen Skink wieder versöhnt.</p>
         <div class="gaelic">"Mìle fàilte"<span>Tausend mal willkommen</span></div>
       </div>
     </div>
@@ -496,6 +534,7 @@
       <a href="#etappe-2" class="stop"><div class="dot"></div><div class="km">KM 52</div><div class="name">Drymen → Balmaha</div><div class="date">27. April</div></a>
       <a href="#etappe-3" class="stop"><div class="dot"></div><div class="km">KM 76</div><div class="name">Rowardennan → Inverarnan</div><div class="date">28. April</div></a>
       <a href="#etappe-4" class="stop"><div class="dot"></div><div class="km">KM 110</div><div class="name">Glen Falloch → Br. of Orchy</div><div class="date">29. April</div></a>
+      <a href="#exkurs" class="stop"><div class="dot"></div><div class="km">§</div><div class="name">Exkurs · Whisky &amp; Kulinarik</div><div class="date">∞</div></a>
       <a href="#etappe-5" class="stop"><div class="dot"></div><div class="km">KM 142</div><div class="name">Rannoch Moor → Kinlochleven</div><div class="date">30. April</div></a>
       <a href="#fort-william" class="stop"><div class="dot"></div><div class="km">KM 154</div><div class="name">Kinlochleven → Fort William</div><div class="date">1. Mai</div></a>
       <a href="#outro" class="stop"><div class="dot"></div><div class="km">∞</div><div class="name">Ziel · Slàinte!</div><div class="date">2. Mai</div></a>
@@ -550,10 +589,12 @@
 
     <div class="layout-prose reveal">
       <div class="prose">
-        <p class="drop">Bevor man auf einen Weg geht, lohnt es sich, die Stadt zu besuchen, die ihn nicht kennt — Edinburgh ignoriert den West Highland Way mit der vornehmen Gelassenheit einer Königsresidenz. Sie hat anderes zu tun. Sie hat Geschichte zu tragen.</p>
+        <p class="drop">Bevor man auf einen Weg geht, lohnt es sich, die Stadt zu besuchen, die ihn nicht kennt — Edinburgh ignoriert den West Highland Way mit der vornehmen Gelassenheit einer Königsresidenz. Sie hat anderes zu tun. Sie hat Geschichte zu tragen — und sie tut das mit einer Selbstverständlichkeit, die einen einschüchtert und gleichzeitig willkommen heißt.</p>
         <div class="pull">Die Royal Mile riecht nach Steinkohle, geröstetem Hafer und feuchtem Wollteppich. Und nach Geschichte. Sehr, sehr viel Geschichte.</div>
-        <p>Wir laufen die <strong>Royal Mile</strong> hinauf, vom Holyrood Palace bis zum Castle, durch enge <em>Closes</em> und über kopfgesteinpflasterte Höfe, in denen David Hume und Adam Smith einander einst auf den Füßen herumgestanden haben dürften. Über uns: <strong>Arthur's Seat</strong>, ein erloschener Vulkan mit Aussicht. Unter uns: Mary King's Close, eine eingemauerte Gasse, die der Pest entrissen wurde.</p>
-        <p>Abends erstes Pint, erste Pommes, erste Bestätigung, dass die nächste Woche keine Kalorienbilanz kennen wird.</p>
+        <p>Wir laufen die <strong>Royal Mile</strong> hinauf, vom Holyrood Palace bis zum Castle, durch enge <em>Closes</em> und über kopfgesteinpflasterte Höfe, in denen David Hume und Adam Smith einander einst auf den Füßen herumgestanden haben dürften — die schottische Aufklärung passierte hier in einem Radius von achthundert Metern. Über uns: <strong>Arthur's Seat</strong>, ein erloschener Vulkan mit Aussicht. Unter uns: <strong>Mary King's Close</strong>, eine eingemauerte Gasse, die der Pest entrissen wurde und unter den Fundamenten der Royal Exchange weiterlebt wie ein architektonisches schlechtes Gewissen.</p>
+        <p>Edinburgh ist eigentlich zwei Städte: die mittelalterliche <strong>Old Town</strong> auf dem Castle Rock, ein Schraubstock aus Tenement-Häusern und Hinterhof-Closes — und die georgianische <strong>New Town</strong>, von James Craig 1767 als Rastergrid entworfen, mit breiten Boulevards und neoklassizistischen Reihen. Dazwischen liegen die <em>Princes Street Gardens</em>, wo früher der berüchtigte <em>Nor' Loch</em> stank — heute Picknickwiese.</p>
+        <p>Auf dem Weg zum Castle passieren wir <strong>Greyfriars Kirkyard</strong>, wo seit 1872 ein Bronze-Skye-Terrier auf einem Sockel sitzt: <em>Bobby</em>, der angeblich vierzehn Jahre lang das Grab seines Herrchens bewacht hat. Schottische Treue als Touristenattraktion. Wir gönnen uns einen Dram in der <strong>Scotch Malt Whisky Society</strong> in der Queen Street — Mitglieder-Bar, aber ein Tagesticket ist erhältlich, wenn man höflich genug fragt. 200 abgefüllte Single Casks, jeder mit einer Codenummer statt Namen. Es ist wie Dating, nur mit weniger Risiko.</p>
+        <p>Abends erstes Pint im <em>Bow Bar</em>, erste Fish &amp; Chips, erste Bestätigung, dass die nächste Woche keine Kalorienbilanz kennen wird.</p>
       </div>
       <div class="g-quilt reveal-stagger">
         <div class="frame q-1"><img src="2026-04-25_001_Edinburgh_Altstadt.jpg" alt="" loading="lazy" /><span class="tag">Old Town</span></div>
@@ -594,10 +635,11 @@
 
     <div class="layout-prose reveal">
       <div class="prose">
-        <p class="drop">Über dem Pflaster von Milngavie spannt sich ein schmiedeeiserner Bogen mit drei Worten: <strong>WEST HIGHLAND WAY</strong>. Wir stehen darunter wie zwei Schüler vor dem Klassenfoto und tun, als wäre das nichts Besonderes. Es ist natürlich etwas Besonderes.</p>
-        <p>Die ersten Kilometer führen durch Mugdock Country Park, vorbei an Erlenbruch und Birken, dann hinaus auf offene Schafsweide. Der Weg ist eben, das Wetter mild, der Optimismus ungebremst. Eine Holzfäller-Crew grüßt mit Sägelärm und Daumen hoch — die einzigen Menschen für zwei Stunden.</p>
-        <div class="pull">"Geht es immer so?" — "Nein. Es wird besser. Und schlimmer. Und besser."</div>
-        <p>Gegen Nachmittag erreichen wir die Felder vor <strong>Drymen</strong>. Das erste Pub ist nicht ausgeschildert, aber leicht zu finden — folge dem Tweed.</p>
+        <p class="drop">Über dem Pflaster von Milngavie spannt sich ein schmiedeeiserner Bogen mit drei Worten: <strong>WEST HIGHLAND WAY</strong>. Wir stehen darunter wie zwei Schüler vor dem Klassenfoto und tun, als wäre das nichts Besonderes. Es ist natürlich etwas Besonderes. Ein Mann mit Wandersocken aus Texas fotografiert uns, wir fotografieren ihn. Stille Solidarität der Pilger.</p>
+        <p>Die ersten Kilometer führen durch <strong>Mugdock Country Park</strong>, vorbei an Erlenbruch und Birken, dann hinaus auf offene Schafsweide. Wir passieren die Ruinen von <em>Mugdock Castle</em>, einst Sitz des Clans Graham, heute eine moosbewachsene Mauer mit einer freundlichen Tafel. Der Weg ist eben, das Wetter mild, der Optimismus ungebremst. Eine Holzfäller-Crew grüßt mit Sägelärm und Daumen hoch — die einzigen Menschen für zwei Stunden.</p>
+        <div class="pull">"Geht es immer so?" — "Nein. Es wird besser. Und schlimmer. Und besser." — ein entgegenkommender Wanderer, Tag 7, mit der ruhigen Gewissheit eines Mannes, der weiß, dass die nächste Pint-Glaslandung in nur 3 km bevorsteht.</p>
+        <p>Bei <em>Carbeth</em> öffnen sich die Felder, am Horizont taucht zum ersten Mal die <strong>Highland-Silhouette</strong> auf — und mit ihr die emotionale Gewissheit, dass wir <em>tatsächlich</em> dorthin laufen. Der Pfad folgt streckenweise einer alten Wasserleitung von 1859, die Glasgow aus Loch Katrine versorgt. Wir laufen also, ohne es zu merken, auf einem viktorianischen Infrastruktur-Denkmal.</p>
+        <p>Gegen Nachmittag erreichen wir die Felder vor <strong>Drymen</strong>. Das erste Pub heißt <em>Clachan Inn</em> — angeblich Schottlands älteste lizenzierte Schenke (1734), und in jedem Reiseführer steht: „<em>One must</em>." Wir gehorchen. Cask Ale, Holzbalken, ein Kaminfeuer, das niemand angezündet hat — es brennt vermutlich seit '34. Folge dem Tweed, das erste Pub ist nicht ausgeschildert, aber leicht zu finden.</p>
       </div>
       <div class="g-edit reveal-stagger">
         <div class="frame ar-4-3"><img src="2026-04-26_004_WHW_Milngavie_Drymen.jpg" alt="" loading="lazy" /></div>
@@ -631,9 +673,11 @@
 
     <div class="layout-prose reveal">
       <div class="prose">
-        <p class="drop">Heute steht der <strong>Conic Hill</strong> auf dem Programm — der erste richtige Anstieg, knapp 360 Höhenmeter, und die Belohnung oben ist legendär: der Blick über den <strong>Loch Lomond</strong>, dessen Inselkette präzise auf der Highland Boundary Fault liegt. Geologie als Postkarte.</p>
-        <div class="pull">Loch Lomond hält den Rekord für die größte Süßwasseroberfläche Großbritanniens. 71 Quadratkilometer, 22 Inseln, ein Lied, das alle Welt mitsingen kann.</div>
-        <p>Hinab nach <strong>Balmaha</strong>, wo das <em>Oak Tree Inn</em> Cullen Skink serviert — eine geräucherte Schellfischsuppe mit Kartoffel und Sahne, die einen Wandertag rückwirkend rechtfertigt. Dann Ufer, Ufer, Ufer. Eichenwälder, Steinstrand, das Wasser leise gegen die Wurzeln klopfend.</p>
+        <p class="drop">Heute steht der <strong>Conic Hill</strong> auf dem Programm — der erste richtige Anstieg, knapp 360 Höhenmeter, und die Belohnung oben ist legendär: der Blick über den <strong>Loch Lomond</strong>, dessen Inselkette präzise auf der <em>Highland Boundary Fault</em> liegt. Eine 200 Millionen Jahre alte tektonische Naht, durch die man Schottland in zwei Welten spalten kann. Im Süden: sanfte Hügel, fettes Weideland, ungerührte Schafe. Im Norden: Granit, Glimmer, Pathos. Geologie als Postkarte.</p>
+        <div class="pull">Loch Lomond hält den Rekord für die größte Süßwasseroberfläche Großbritanniens. 71 Quadratkilometer, 22 Inseln, ein Lied, das alle Welt mitsingen kann — und niemand weiß, was die zweite Strophe bedeutet.</div>
+        <p>Das Lied, natürlich: „<em>By yon bonnie banks and by yon bonnie braes…</em>" — die Schmonzette beruht angeblich auf einem Jakobiten-Soldaten, der nach der Schlacht von Culloden (1746) hingerichtet wurde und nur noch im Geist nach Hause „<em>by the low road</em>" zurückkehrte, während sein Kamerad lebend den <em>high road</em> nahm. Tragik mit Refrain.</p>
+        <p>Hinab nach <strong>Balmaha</strong>, wo das <em>Oak Tree Inn</em> Cullen Skink serviert — eine geräucherte Schellfischsuppe mit Kartoffel und Sahne, die einen Wandertag rückwirkend rechtfertigt. Vom Pier blicken wir auf <strong>Inchcailloch</strong>, eine kleine bewaldete Insel mit Friedhof, auf dem Rob Roy MacGregors Schwester liegt — und mit einer Eichenkapelle aus dem 13. Jahrhundert. Die Bootsfahrer von Balmaha setzen einen für ein paar Pfund über, falls man ein Pilgerbedürfnis hat. Wir verschieben es auf nächstes Mal.</p>
+        <p>Dann Ufer, Ufer, Ufer. Eichenwälder, Steinstrand, das Wasser leise gegen die Wurzeln klopfend. Wir sehen unsere ersten <strong>Hairy Coos</strong> — Highland-Rinder mit Bob-Marley-Frisur, dem freundlichsten Blick und dem irreführendsten Ruf. Sie sind handzahm. Sie sind nur etwa anderthalb Tonnen schwer.</p>
       </div>
       <div class="grid g-2 reveal-stagger">
         <div class="frame ar-3-2 has-cap"><img src="2026-04-27_001_WHW_Drymen_Balmaha.jpg" alt="" loading="lazy" /><span class="cap">Aufstieg Conic Hill</span></div>
@@ -678,9 +722,11 @@
 
     <div class="layout-prose reveal">
       <div class="prose">
-        <p class="drop">Heute zeigt der Weg Charakter. Der Pfad zwischen Rowardennan und Inverarnan ist berüchtigt — kein klassisches Wandern mehr, sondern Klettern auf der Wurzel, Balancieren über Wurzelwerk, Robben unter umgestürzten Birken. <strong>Loch Lomond Felsenpfad</strong>: zehn Stunden für zwei Dutzend Kilometer.</p>
-        <div class="pull">Nicht die Distanz macht müde. Es ist das Konzentrationsdefizit der Wadenmuskulatur.</div>
-        <p>Belohnung: <strong>Inversnaid Falls</strong>, ein hundert Meter tiefer Wasserfall direkt am Pfad. Und das absurde Pub <strong>Drovers Inn</strong> in Inverarnan — seit 1705 in Betrieb, mit ausgestopften Schafsköpfen, schiefen Böden und einer Karte voller Haggis-Varianten, die jede ihre Berechtigung hat.</p>
+        <p class="drop">Heute zeigt der Weg Charakter. Der Pfad zwischen Rowardennan und Inverarnan ist berüchtigt — kein klassisches Wandern mehr, sondern Klettern über Wurzeln, Balancieren auf nassen Felsstufen, Robben unter umgestürzten Birken hindurch. <strong>Loch Lomond Felsenpfad</strong>: zehn Stunden für zwei Dutzend Kilometer. Manche Wanderer brechen genau hier ab und nehmen das Wassertaxi nach Tarbet. Wir gehören nicht zu ihnen. Heute jedenfalls nicht.</p>
+        <div class="pull">Nicht die Distanz macht müde. Es ist das Konzentrationsdefizit der Wadenmuskulatur. — Wahrheit, gefunden auf km 17.</div>
+        <p>Wir befinden uns hier in <strong>Rob Roy MacGregors Revier</strong>. Der echte Robin Hood — oder zumindest der Schotte, an dem die Engländer alle ihre Robin-Hood-Klischees ausprobiert haben. 1671 geboren, Viehhändler, Schuldner, Bandit, Romanheld (Walter Scott schrieb 1817 den Bestseller, der ihn unsterblich machte). Er versteckte sich zwischen 1712 und 1722 in genau diesen Wäldern und Höhlen am Ostufer. <em>Rob Roy's Cave</em> liegt etwa drei Kilometer nördlich von Inversnaid — ein matschiger Spalt im Felsen, nicht beeindruckend, sehr beeindruckend authentisch.</p>
+        <p>Belohnung am Vormittag: <strong>Inversnaid Falls</strong>, ein dreißig Meter tiefer Wasserfall direkt am Pfad, vor dem <em>Inversnaid Hotel</em> (1820), wo Wordsworth übernachtete und ein Gedicht über das Hausmädchen schrieb („<em>To a Highland Girl</em>"). Heute schauen Wanderer in Fleecejacken aufs gleiche Wasser und schreiben Gedichte in WhatsApp-Sprachnachrichten.</p>
+        <p>Am Abend dann das absurde, fantastische, kaum legale <strong>Drovers Inn</strong> in Inverarnan — seit 1705 in Betrieb, mit ausgestopften Schafsköpfen über der Bar, schiefen Böden, einem Geist namens Angus (angeblich), Holzfeuer, Live-Folk-Musik und einer Karte mit drei Haggis-Varianten, von denen jede ihre Berechtigung hat. Wir bestellen alle drei und teilen.</p>
       </div>
       <div class="g-edit reveal-stagger">
         <div class="frame ar-4-3"><img src="2026-04-28_012_WHW_Loch_Lomond_Felsenpfad.png" alt="" loading="lazy" /><span class="tag">Felsenpfad</span></div>
@@ -718,9 +764,12 @@
 
     <div class="layout-prose reveal">
       <div class="prose">
-        <p class="drop">Heute öffnet sich die Welt. Aus dem dichten Eichenwald des Ufers tritt man in den <strong>Glen Falloch</strong>: ein weiter, U-förmiger Trog, glazial geschliffen, voller Wasserfälle, durchzogen vom <em>River Falloch</em>. Schafe, Felsen, das gelegentliche Eisenbahnviadukt der West Highland Line. Es riecht nach Torf und Lärchennadeln.</p>
-        <div class="pull">Tyndrum hat dreißig Einwohner, zwei Tankstellen und das beste Fish &amp; Chips der gesamten Strecke. Don't @ me.</div>
-        <p>Auf dem Plateau hinter Tyndrum, mit Blick auf <strong>Beinn Dorain</strong> — dem perfekt kegelförmigen Berg, der die Landschaft dominiert wie ein gut gesetztes Ausrufezeichen — erreichen wir <strong>Bridge of Orchy</strong>. Eine Steinbrücke aus dem 18. Jahrhundert, ein Bahnhof, ein Hotel. Mehr braucht es nicht.</p>
+        <p class="drop">Heute öffnet sich die Welt. Aus dem dichten Eichenwald des Ufers tritt man in den <strong>Glen Falloch</strong>: ein weiter, U-förmiger Trog, glazial geschliffen vor 12 000 Jahren von einem Gletscher, der hier sein Werkstattlicht ausgemacht hat. Voller Wasserfälle, durchzogen vom rauschenden <em>River Falloch</em>, dazu der gelegentliche Donner der <strong>West Highland Line</strong> — eine der schönsten Bahnstrecken Europas, 1894 eröffnet, von Glasgow nach Mallaig. Sie überquert das Glen mehrfach auf Steinviadukten, und jedes Mal, wenn man einen Zug hört, vergisst man kurz, dass die Wadenmuskeln existieren. Es riecht nach Torf und Lärchennadeln.</p>
+        <p>Bei <strong>Crianlarich</strong> verlassen wir das Glen, queren die Hauptstraße und steigen sanft an. Hinter den Bäumen taucht <strong>St Fillan's Priory</strong> auf — Ruine eines Augustinerklosters aus dem 14. Jahrhundert. Robert the Bruce ließ es 1318 errichten, als Dank dafür, dass St Fillans Reliquie ihm beim Sieg in Bannockburn beistand. Wenig steht heute noch — drei Mauerstücke, ein Friedhof. Aber die Stille ist von einer Tiefe, die man in lauteren Sehenswürdigkeiten vergeblich sucht.</p>
+        <div class="pull">Tyndrum hat dreißig Einwohner, zwei Tankstellen, drei Hotels und das beste Fish &amp; Chips der gesamten Strecke. <em>Don't @ me.</em></div>
+        <p><strong>Tyndrum</strong> war einst ein Goldgräber-Ort — 1424 wurde hier das Gold gefördert, aus dem die Krone von König James V. geschmiedet wurde. Heute ist es Pilgerstation für Wanderer, Radfahrer und Bahnreisende. Zwei Tankstellen, zwei Bahnhöfe (Tyndrum Lower &amp; Upper, ein Kuriosum: die einzige britische Ortschaft mit zwei Bahnhöfen, die unterschiedlichen Linien gehören), und <em>The Real Food Café</em>, das Fish &amp; Chips serviert, für die Edinburgher 90 Minuten Autofahrt einplanen.</p>
+        <p>Auf dem Plateau hinter Tyndrum dann der Anblick, der diese Etappe definiert: <strong>Beinn Dorain</strong>, 1 076 Meter, perfekt kegelförmig, eine Pyramide aus Glimmerschiefer, die die Landschaft dominiert wie ein gut gesetztes Ausrufezeichen. Duncan Bàn MacIntyre, der größte gälische Naturpoet des 18. Jahrhunderts, schrieb 1768 sein berühmtes „<em>Moladh Beinn Dòbhrain</em>" („Lob für Beinn Dorain"), ein 554 Zeilen langes Lobgedicht, das die Form eines Pibroch (Dudelsack-Variation) nachahmt. Der Berg ist sich dessen vermutlich bewusst.</p>
+        <p>Wir erreichen <strong>Bridge of Orchy</strong>: eine Steinbrücke aus dem 18. Jahrhundert, ein Bahnhof, ein Hotel. Mehr braucht es nicht. Wir trinken einen 12-jährigen Glengoyne an der Bar, weil wir es können, und schlafen wie tote Schafe.</p>
       </div>
       <div class="grid g-2 reveal-stagger">
         <div class="frame ar-3-2 has-cap"><img src="2026-04-29_015_WHW_Tyndrum_Aussicht.jpg" alt="" loading="lazy" /><span class="cap">Beinn Dorain</span><span class="tag">Tyndrum</span></div>
@@ -737,6 +786,87 @@
       <div class="frame ar-3-2"><img src="2026-04-29_018_WHW_Glen_Falloch_Crianlarich.jpg" alt="" loading="lazy" /></div>
       <div class="frame ar-3-2"><img src="2026-04-29_019_WHW_Glen_Falloch_Crianlarich.jpg" alt="" loading="lazy" /></div>
       <div class="frame ar-3-2"><img src="2026-04-29_021_WHW_Tyndrum_Bridge_of_Orchy.jpg" alt="" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── EXKURS · WHISKY & KULINARIK ─────────── -->
+<section class="chapter exkurs" id="exkurs" style="background:radial-gradient(ellipse at 20% 0%,rgba(201,168,76,.07),transparent 55%),var(--bg)">
+  <div class="container">
+    <div class="ch-head reveal">
+      <div class="ch-num">§</div>
+      <div class="ch-title">
+        <p class="eyebrow">Exkurs · zwischen den Etappen</p>
+        <h2>Whisky &amp; <em>Kulinarik.</em></h2>
+      </div>
+      <div class="ch-meta"><b>Highland Region</b><span>5 Brennereien</span><span>1 Suppe · ∞ Cask Ale</span></div>
+    </div>
+
+    <div class="layout-prose reveal">
+      <div class="prose">
+        <p class="drop">Man könnte den West Highland Way wandern, ohne einen Tropfen Whisky zu trinken. Man sollte es nur nicht. Wir laufen durch die größte der fünf <strong>Scotch Whisky Regions</strong> — die <em>Highlands</em> reichen von der maritimen Westküste (rauchig, jodig, mit Salz im Glas) bis zur weichen Mitte (Heide, Honig, Sherryfass). Auf 154 Kilometern passieren wir mindestens fünf Brennereien. Jede schmeckt nach dem Wasser, in dem ihre Gerste keimt.</p>
+
+        <div class="pull">"A good dram is never large. It is always intentional." — gehört in einem Pub in Drymen, von einem Wirt mit einer Krawatte aus dem Sutherland-Tartan.</div>
+
+        <p><strong>Glengoyne</strong> beginnt unsere Reise — südlich von Drymen, direkt an der Highland Boundary Fault. Sie brennt seit 1833, und sie brennt das langsamste Spirit Schottlands: sechzehn Stunden für einen Durchgang, wo andere drei brauchen. Resultat: unpeated, Sherry-cask-gereift, ein Whisky in der Farbe von Eichenhonig. Ein gutes Eröffnungs-Dram, weil nichts ankommt von dem Rauch, der nördlich lauert.</p>
+
+        <p>An der Westflanke des Loch Lomond, in Alexandria, steht die <strong>Loch Lomond Distillery</strong> — ein Sonderling der Industrie. Mit ihren <em>straight-neck stills</em> kann sie fast jeden Stil destillieren, vom leichten, floralen Single Malt bis zum maritimen Inchmoan. Versatilität als Konzept, Verwirrung als Nebeneffekt.</p>
+
+        <p>Vor den Toren von Fort William: <strong>Ben Nevis Distillery</strong>, 1825 von „Long John" MacDonald gegründet — einem Mann von angeblich 1,98 m Größe, dessen Name heute auf jeder zweiten Blended-Whisky-Flasche steht. Seit 1989 in japanischem Besitz (Nikka), und das Resultat ist die wohl schönste schottisch-japanische Liaison im Glas: malzige Tiefe trifft auf monastische Präzision. Ein 10-Jähriger zum Ende der Reise — das angemessene Schlusswort.</p>
+      </div>
+
+      <div class="grid g-3 reveal-stagger">
+        <div class="dram-card">
+          <span class="yr">est. 1833</span>
+          <h4>Glengoyne</h4>
+          <p class="loc">Dumgoyne · südlich Drymen</p>
+          <p>Das langsamst destillierte Spirit Schottlands. Unpeated, sherry-aged.</p>
+          <div class="nose"><span>Honig</span><span>Vanille</span><span>Apfel</span></div>
+        </div>
+        <div class="dram-card">
+          <span class="yr">est. 1965</span>
+          <h4>Loch Lomond</h4>
+          <p class="loc">Alexandria · am Westufer</p>
+          <p>Ungewöhnliche straight-neck stills. Vom floralen Inchmurrin bis zum rauchigen Inchmoan.</p>
+          <div class="nose"><span>Pfirsich</span><span>Heide</span><span>Salz</span></div>
+        </div>
+        <div class="dram-card">
+          <span class="yr">est. 1825</span>
+          <h4>Ben Nevis</h4>
+          <p class="loc">Fort William · am Fuß des Ben</p>
+          <p>Seit '89 in japanischem Besitz (Nikka). Malziger Highlander mit präziser Reifung.</p>
+          <div class="nose"><span>Malz</span><span>Dunkle Schokolade</span><span>Torf-Flüstern</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="exkurs-divider reveal">Teil II · <em>Kulinarik der Highlands</em></h3>
+
+    <div class="layout-prose reveal">
+      <div class="prose">
+        <p class="drop">Schottische Küche hat einen Ruf, den die Engländer verbreitet haben — also: Vorsicht. Tatsächlich ist sie das, was eine Küche im rauen Klima sein muss: erdig, kalorisch, ehrlich, mit einer leisen sentimentalen Ader. Es gibt mehr Innereien als in der hippen Berliner Küche und mehr Hafer als auf einem Pferdehof in Mecklenburg. Wer 30 Kilometer am Tag läuft, wird das alles lieben.</p>
+
+        <p><strong>Cullen Skink</strong> — eine geräucherte Schellfischsuppe mit Kartoffel, Lauch und Sahne, benannt nach dem Dorf <em>Cullen</em> an der Moray Firth. Zwei Funktionen: wärmen, und einen davon überzeugen, dass es draußen weitergeht.</p>
+
+        <p><strong>Haggis, Neeps and Tatties</strong> — die National-Kontroverse. Schafsmagen, gefüllt mit Hafer, Innereien, Zwiebel, Pfeffer und Talg, gekocht und mit Steckrübenstampf (<em>neeps</em>) und Kartoffelpüree (<em>tatties</em>) serviert. Klingt brutal, schmeckt nach Umami und Erde. Robert Burns hat 1786 ein Gedicht darauf geschrieben — am Burns Night, dem 25. Januar, wird es weltweit feierlich verlesen, bevor das Messer zum Magen geht.</p>
+
+        <div class="pull">"Fair fa' your honest, sonsie face, Great chieftain o' the puddin-race!" — Burns, Address to a Haggis. Übersetzung: er liebte das Zeug.</div>
+
+        <p><strong>Cranachan</strong> — das Nachtischwunder, das die Wikinger nicht erfunden, die Schotten aber perfektioniert haben. Schichten aus geschlagener Sahne, Heideblüten­honig, gerösteten Hafer­flocken, frischen Himbeeren und einem Schluck Whisky. Im Sommer mit echten Himbeeren, im April mit Tiefkühl. Schmeckt beides.</p>
+
+        <p>Und überall: <strong>Real Ale</strong> aus dem Cask, ungespundet, handgepumpt, nicht gekühlt — bei Zimmertemperatur, was im schottischen Pub bedeutet: knapp über kühl. Ein <em>Belhaven Best</em> hier, ein <em>Williams Bros. Fraoch Heather Ale</em> dort, gebraut mit Heidekraut nach einer 4 000 Jahre alten piktischen Rezeptur. Und eine Tatsache, die alle Wanderer eint: am Ende einer 30-km-Etappe ist das erste Pint das beste Getränk, das je gebraut wurde — egal, von wem.</p>
+      </div>
+
+      <div class="grid g-2 reveal-stagger">
+        <div class="factcard"><span class="kw">Dish · 01</span><h4>Cullen Skink</h4><p>Geräucherter Schellfisch, Kartoffel, Sahne, Lauch. Aus dem gleichnamigen Dorf in Moray. Trinkbar nach 25 km Regen.</p></div>
+        <div class="factcard"><span class="kw">Dish · 02</span><h4>Haggis · Neeps · Tatties</h4><p>Nationalgericht. Hafer-Innereien im Schafsmagen + Steckrübe + Kartoffel. Würzig, herzhaft, ehrlicher als sein Ruf. Mit Whisky-Sauce.</p></div>
+        <div class="factcard"><span class="kw">Dish · 03</span><h4>Cranachan</h4><p>Sahne, Honig, geröstete Hafer­flocken, Himbeeren, Whisky. Das schottische Tiramisu — nur älter und mit mehr Charakter.</p></div>
+        <div class="factcard"><span class="kw">Dish · 04</span><h4>Stovies &amp; Tablet</h4><p>Stovies: Resteeintopf vom Sonntagsbraten. Tablet: granuliertes Karamell-Bonbon, das die Wanderer-Energiebilanz souverän rettet.</p></div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:60px;text-align:center">
+      <div class="gaelic" style="display:inline-flex;border-color:var(--gold-soft);text-align:left">"Slàinte mhath agus saoghal fada"<span>Gute Gesundheit und ein langes Leben</span></div>
     </div>
   </div>
 </section>
@@ -762,9 +892,13 @@
 
     <div class="layout-prose reveal">
       <div class="prose">
-        <p class="drop">Der König unter den Etappen. <strong>Rannoch Moor</strong>, fünfzig Quadratmeilen Hochmoor, von der letzten Eiszeit zurückgelassen wie ein vergessenes Kunstwerk. Keine Bäume. Wenige Wege. Wasser, Stein, Moos und Wind. Man läuft drei Stunden, ohne dass sich der Horizont nennenswert verschiebt — ein meditatives Phänomen, das die Schotten <em>thin places</em> nennen: Orte, an denen Himmel und Erde dünn aneinander geraten.</p>
-        <div class="pull">Glencoe — das blutige Tal. 1692 wurden hier achtunddreißig MacDonalds von Truppen ermordet, denen sie zwei Wochen lang Quartier gewährt hatten. Die Berge wissen das.</div>
-        <p>Vorbei am <strong>Kingshouse Hotel</strong>, einem der ältesten Inns Schottlands (seit 1746), und hinauf zur <strong>Devil's Staircase</strong> — 259 Höhenmeter in groben Steinstufen. Auf dem Pass: Wind, Schnee, ein Blick zurück auf Glen Coe, der einem die Sprache nimmt. Abstieg nach <strong>Kinlochleven</strong> — ein Dorf am Meeresarm, einst Aluminium-Schmelze, heute Wanderer-Ruhepol.</p>
+        <p class="drop">Der König unter den Etappen. <strong>Rannoch Moor</strong>, fünfzig Quadratmeilen Hochmoor, 305 m über dem Meeresspiegel, von der letzten Eiszeit zurückgelassen wie ein vergessenes Kunstwerk. Keine Bäume — die Moorpodzolic-Böden sind zu sauer und der Wind zu konstant. Wenige Wege. Wasser, Stein, Moos und Wind. Man läuft drei Stunden, ohne dass sich der Horizont nennenswert verschiebt — ein meditatives Phänomen, das die Schotten <em>thin places</em> nennen: Orte, an denen Himmel und Erde dünn aneinander geraten.</p>
+        <p>Die Filmemacher wissen das. <em>Skyfall</em>, <em>Trainspotting</em>, <em>Harry Potter</em> — sie alle haben hier gedreht. Wenn man je gesehen hat, wie der Hogwarts-Express über ein Viadukt fährt, dann fuhr er hier, vor diesem Hintergrund. Der Zug ist echt. Das Viadukt heißt <em>Glenfinnan</em> und liegt 40 Kilometer westlich.</p>
+        <div class="pull">Glencoe — das blutige Tal. Am 13. Februar 1692 wurden hier achtunddreißig MacDonalds von Truppen ermordet, denen sie zwei Wochen lang traditionelle Highland-Gastfreundschaft gewährt hatten. Die Berge wissen das. Sie sind seitdem ein bisschen leiser.</p>
+        <p>Wir passieren <strong>Buachaille Etive Mòr</strong> — „den großen Hirten von Etive", einen pyramidalen Berg, der das östliche Tor zu Glen Coe wie ein Wächter bewacht. 1 022 Meter, mit der berühmten Wasserfall-Route am Crowberry Tower, die jedes Schottland-Coffeetable-Buch ziert. Eine halbe Stunde später öffnet sich der Blick auf die <strong>Three Sisters of Glen Coe</strong>, drei steile Spornberge an der Südflanke des Tals — Beinn Fhada, Gearr Aonach, Aonach Dubh. Sie sehen aus wie zerrissene Vorhänge aus 480 Millionen Jahre altem rhyolitischem Vulkangestein. Weil sie genau das sind.</p>
+        <p>Vorbei am <strong>Kingshouse Hotel</strong>, einem der ältesten Inns Schottlands (1746) — einst Rastplatz für Viehhirten, die ihre <em>black cattle</em> nach Süden trieben, heute ein Refugium mit großen Fenstern auf den Buachaille. Wenn das Glas Whisky an der Bar genauso teuer ist wie ein Quadratmeter Hotelzimmer-Berlin, dann liegt das an dieser Aussicht. Und an dem Hirsch, der manchmal vor dem Fenster steht und reinschaut.</p>
+        <p>Dann hinauf zur <strong>Devil's Staircase</strong> — 259 Höhenmeter in groben Steinstufen, 1750 von Soldaten unter General Caulfeild errichtet, die einen militärischen Verbindungsweg für die Suppression der Jakobiten bauten. Auf dem Pass (550 m): Wind, manchmal Schnee, ein Blick zurück auf Glen Coe, der einem die Sprache nimmt. Bei klarem Wetter sieht man auf der anderen Seite die Mamores — und mittendrin <strong>Ben Nevis</strong>.</p>
+        <p>Abstieg nach <strong>Kinlochleven</strong> — ein Dorf am Sea-Loch (<em>Loch Leven</em>), das 1907 buchstäblich erfunden wurde, um eine Wasserkraft-Aluminium-Schmelze zu beherbergen. Bis 2000 das größte Werk Europas seiner Art. Heute Wanderer-Ruhepol, mit dem <em>Tailrace Inn</em>, dessen Name auf den Wasserkanal verweist, der einst die Turbinen drehte. Die letzten 10 Kilometer der Etappe schmerzen. Das letzte Bier macht alles vergessen.</p>
       </div>
       <div class="grid g-2 reveal-stagger">
         <div class="frame ar-3-2 has-cap"><img src="2026-04-30_003_WHW_Kingshouse_Kinlochleven.jpg" alt="" loading="lazy" /><span class="tag">Kingshouse</span><span class="cap">Inn seit 1746</span></div>
@@ -807,9 +941,12 @@
 
     <div class="layout-prose reveal">
       <div class="prose">
-        <p class="drop">Über die Lairigmor — den „großen Pass" — und durch ein verlassenes Hochtal mit Ruinen von <em>shielings</em>, alten Sommerweide-Hütten. Dann hinunter durch Birkenwald, bis am Horizont <strong>Ben Nevis</strong> auftaucht. 1 345 Meter, höchster Berg Großbritanniens. Wolken am Gipfel. Natürlich.</p>
-        <div class="pull">Es gibt ein Schild in Fort William: "WEST HIGHLAND WAY · 96 MILES". Daneben eine Bronzestatue eines erschöpften Wanderers. Wir verstehen ihn jetzt.</div>
-        <p>Wir gehen die letzten Kilometer langsam — nicht weil wir müde wären (das auch), sondern weil das Ankommen länger dauern soll als das Weitergehen. Am <strong>Loch Linnhe</strong>, einem Meeresarm, der bei Flut schmeckt wie der Atlantik, gönnen wir uns einen Tag Pause. Dann das Bild, auf das wir die ganze Zeit hingelaufen sind: zwei Gläser, zwei Bärte, ein <em>Slàinte</em>.</p>
+        <p class="drop">Heute durch die <strong>Lairig Mòr</strong> — den „großen Pass" — und durch ein verlassenes Hochtal mit Ruinen von <em>shielings</em>, alten Sommerweide-Hütten aus Trockenmauerwerk, in denen Familien zwischen Mai und August lebten, um ihr Vieh auf den Hochweiden zu hüten. Die Highland Clearances des 19. Jahrhunderts haben sie entvölkert: Tausende Familien wurden von Großgrundbesitzern vertrieben, um Platz für Schafe zu schaffen, die mehr Wolle pro Acre produzierten als Menschen Pacht. Die Steinmauern stehen als Mahnmal, das niemand offiziell errichtet hat.</p>
+        <p>Dann hinunter durch Birkenwald, bis am Horizont <strong>Ben Nevis</strong> auftaucht. 1 345 Meter, höchster Berg Großbritanniens. Sein Name kommt vom gälischen <em>Beinn Nibheis</em> — „Berg mit dem Kopf in den Wolken" (oder: „bösartiger Berg"; Etymologen streiten seit 1900). Wolken am Gipfel. Natürlich. An 95 % aller Tage sind sie da. Der Gipfel war 1883–1904 mit einem meteorologischen Observatorium besetzt — drei Männer maßen Schnee, Wind und Demütigung.</p>
+        <p>Wer Zeit und Beine hat, sollte einen Abstecher zum <strong>Steall Falls</strong> machen — der 120 Meter hohe Wasserfall im Nevis-Tal, zweithöchster Schottlands, erreichbar über eine kleine Hängebrücke aus drei Stahlseilen, die schon manchen Wanderer von seinen Wandersocken befördert hat. (Wir verschoben das Vergnügen. Auch im nächsten Leben.)</p>
+        <div class="pull">Es gibt ein Schild in Fort William: "WEST HIGHLAND WAY · 96 MILES". Daneben eine Bronzestatue eines erschöpften Wanderers, geschaffen 2010 von Kenny Hunter. Wir verstehen ihn jetzt. Wir <em>sind</em> ihn.</div>
+        <p>Wir gehen die letzten Kilometer langsam — nicht weil wir müde wären (das auch), sondern weil das Ankommen länger dauern soll als das Weitergehen. Vor 2010 endete der Weg übrigens am Stadtrand bei einem unscheinbaren Schild beim <em>Old Fort</em>; auf Druck der Wandercommunity wurde das Ziel in die Hauptstraße verlegt, vor das Gallery-Café, mit der Sitzbank, auf der man sich offiziell hinplumpsen darf.</p>
+        <p>Am <strong>Loch Linnhe</strong>, dem 50 km langen Sea-Loch (Salzwasser, Gezeiten, gelegentlich Seehunde, einmal eine Robbe), der über den Linnhe Estuary in den Atlantik mündet, gönnen wir uns einen Tag Pause. Dann das Bild, auf das wir die ganze Zeit hingelaufen sind: zwei Gläser, zwei Bärte, ein <em>Slàinte</em>. Und die seltsame, leise Trauer, die einen befällt, wenn man etwas Großes hinter sich hat — die Schotten nennen sie <em>cnatan</em>: den Schnupfen der Seele am Ende einer guten Reise.</p>
       </div>
       <div class="grid g-3 reveal-stagger">
         <div class="frame ar-2-3 has-cap"><img src="2026-04-30_029_WHW_Kinlochleven_FortWilliam.jpg" alt="" loading="lazy" /><span class="cap">Lairigmor</span></div>
@@ -836,7 +973,8 @@
   <div class="outro-inner">
     <p class="eyebrow reveal">2. Mai 2026 — Fort William</p>
     <h2 class="reveal" style="margin-top:14px">Ziel <em>erreicht.</em></h2>
-    <p class="reveal">Neun Tage. Sieben Etappen. Hundertvierundfünfzig Kilometer. Drei Paar Wandersocken aufgebraucht. Ein schottischer Frühling, der vier Jahreszeiten in acht Stunden lieferte. Und das Wissen, dass der nächste Weg schon irgendwo anfängt — vermutlich am Rand einer anderen kleinen Stadt mit einem Bogen aus Schmiedeeisen.</p>
+    <p class="reveal">Neun Tage. Sieben Wanderetappen. Hundertvierundfünfzig Kilometer. Drei Paar Wandersocken aufgebraucht. Vier Pints zu viel und keines zu wenig. Ein schottischer Frühling, der vier Jahreszeiten in acht Stunden lieferte. Wir haben die Highlands nicht <em>bezwungen</em> — man bezwingt sie nicht, man wird von ihnen geduldet, mit der ruhigen Würde eines alten Landes, das viele schon hat kommen und gehen sehen.</p>
+    <p class="reveal">Wir nehmen mit: zwei Paar geschundene Knie, eine Sammlung Whisky-Etiketten, das Geräusch von Regen auf Tweed, die Erinnerung an einen Hirsch im Morgennebel bei Kingshouse und an einen Hairy Coo bei Balmaha, der uns zehn Minuten lang gemustert hat, bevor er entschied, dass wir kein Gras sind. Und das Wissen, dass der nächste Weg schon irgendwo anfängt — vermutlich am Rand einer anderen kleinen Stadt mit einem Bogen aus Schmiedeeisen.</p>
     <div class="toast reveal" style="transition-delay:.2s">Slàinte mhath!<span>Auf gute Gesundheit · gàidhlig</span></div>
   </div>
 </section>
@@ -858,6 +996,7 @@
           <li><a href="#etappe-2">Etappe II — Loch Lomond</a></li>
           <li><a href="#etappe-3">Etappe III — Inverarnan</a></li>
           <li><a href="#etappe-4">Etappe IV — Bridge of Orchy</a></li>
+          <li><a href="#exkurs">§ Exkurs — Whisky &amp; Kulinarik</a></li>
           <li><a href="#etappe-5">Etappe V — Rannoch</a></li>
           <li><a href="#fort-william">Finale — Fort William</a></li>
         </ul>
@@ -881,6 +1020,18 @@
     </div>
   </div>
 </footer>
+
+<!-- ─────────── LIGHTBOX ─────────── -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+  <div class="lb-img-wrap" id="lbWrap"><img id="lbImg" src="" alt="" /></div>
+  <div class="lb-chrome">
+    <div class="lb-counter"><b id="lbIdx">01</b> / <span id="lbTotal">01</span></div>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Vorheriges Foto">‹</button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Nächstes Foto">›</button>
+    <button class="lb-close" id="lbClose" aria-label="Schließen">×</button>
+    <div class="lb-hint">← → blättern · ESC schließen · Tap außerhalb</div>
+  </div>
+</div>
 
 <script>
   // sticky nav state + scroll-driven effects (rAF throttled)
@@ -951,6 +1102,139 @@
       }
     });
   });
+
+  // ─────────── Lightbox: FLIP zoom from clicked thumbnail ───────────
+  const lightbox = document.getElementById('lightbox');
+  const lbWrap = document.getElementById('lbWrap');
+  const lbImg = document.getElementById('lbImg');
+  const lbClose = document.getElementById('lbClose');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+  const lbIdx = document.getElementById('lbIdx');
+  const lbTotal = document.getElementById('lbTotal');
+  const allThumbs = Array.from(document.querySelectorAll('.frame img'));
+  lbTotal.textContent = String(allThumbs.length).padStart(2,'0');
+  let lbCurrent = -1, lbAnimating = false;
+
+  const targetRect = (ar) => {
+    const pad = window.innerWidth < 640 ? 16 : 64;
+    const maxW = window.innerWidth - pad * 2;
+    const maxH = window.innerHeight - pad * 2;
+    let w = maxW, h = w / ar;
+    if (h > maxH) { h = maxH; w = h * ar; }
+    return { w, h, x: (window.innerWidth - w) / 2, y: (window.innerHeight - h) / 2 };
+  };
+
+  const openAt = (idx) => {
+    if (lbAnimating) return;
+    const img = allThumbs[idx];
+    if (!img) return;
+    lbCurrent = idx;
+    lbAnimating = true;
+    lbIdx.textContent = String(idx + 1).padStart(2, '0');
+    const r = img.getBoundingClientRect();
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    lbWrap.style.transition = 'none';
+    lbWrap.style.top = r.top + 'px';
+    lbWrap.style.left = r.left + 'px';
+    lbWrap.style.width = r.width + 'px';
+    lbWrap.style.height = r.height + 'px';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    const expand = () => {
+      const nW = lbImg.naturalWidth || r.width;
+      const nH = lbImg.naturalHeight || r.height;
+      const t = targetRect(nW / nH);
+      void lbWrap.offsetWidth;
+      lbWrap.style.transition = 'top .48s cubic-bezier(.22,.7,.2,1),left .48s cubic-bezier(.22,.7,.2,1),width .48s cubic-bezier(.22,.7,.2,1),height .48s cubic-bezier(.22,.7,.2,1)';
+      lbWrap.style.top = t.y + 'px';
+      lbWrap.style.left = t.x + 'px';
+      lbWrap.style.width = t.w + 'px';
+      lbWrap.style.height = t.h + 'px';
+      setTimeout(() => { lbAnimating = false; }, 500);
+    };
+
+    if (lbImg.complete && lbImg.naturalWidth) requestAnimationFrame(expand);
+    else lbImg.addEventListener('load', expand, { once: true });
+  };
+
+  const closeLB = () => {
+    if (lbCurrent < 0 || lbAnimating) return;
+    lbAnimating = true;
+    const src = allThumbs[lbCurrent];
+    const r = src.getBoundingClientRect();
+    lbWrap.style.transition = 'top .42s cubic-bezier(.4,0,.6,1),left .42s cubic-bezier(.4,0,.6,1),width .42s cubic-bezier(.4,0,.6,1),height .42s cubic-bezier(.4,0,.6,1)';
+    lbWrap.style.top = r.top + 'px';
+    lbWrap.style.left = r.left + 'px';
+    lbWrap.style.width = r.width + 'px';
+    lbWrap.style.height = r.height + 'px';
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    setTimeout(() => {
+      lbImg.src = '';
+      lbWrap.style.cssText = '';
+      document.body.style.overflow = '';
+      lbCurrent = -1;
+      lbAnimating = false;
+    }, 450);
+  };
+
+  const swapTo = (idx) => {
+    if (lbAnimating || lbCurrent < 0) return;
+    idx = (idx + allThumbs.length) % allThumbs.length;
+    const newImg = allThumbs[idx];
+    if (!newImg) return;
+    // Quick crossfade swap (no FLIP for nav — too jarring)
+    lbAnimating = true;
+    lbImg.style.transition = 'opacity .2s ease';
+    lbImg.style.opacity = '0';
+    setTimeout(() => {
+      lbCurrent = idx;
+      lbIdx.textContent = String(idx + 1).padStart(2, '0');
+      lbImg.src = newImg.currentSrc || newImg.src;
+      lbImg.alt = newImg.alt || '';
+      const fit = () => {
+        const nW = lbImg.naturalWidth || 1, nH = lbImg.naturalHeight || 1;
+        const t = targetRect(nW / nH);
+        lbWrap.style.transition = 'top .35s ease,left .35s ease,width .35s ease,height .35s ease';
+        lbWrap.style.top = t.y + 'px';
+        lbWrap.style.left = t.x + 'px';
+        lbWrap.style.width = t.w + 'px';
+        lbWrap.style.height = t.h + 'px';
+        lbImg.style.opacity = '1';
+        // Scroll thumbnail into view so close-anim lands somewhere visible
+        newImg.scrollIntoView({block: 'nearest', behavior: 'instant'});
+        setTimeout(() => { lbImg.style.transition = ''; lbAnimating = false; }, 360);
+      };
+      if (lbImg.complete && lbImg.naturalWidth) fit();
+      else lbImg.addEventListener('load', fit, { once: true });
+    }, 200);
+  };
+
+  allThumbs.forEach((img, i) => img.addEventListener('click', () => openAt(i)));
+  lbClose.addEventListener('click', closeLB);
+  lbPrev.addEventListener('click', () => swapTo(lbCurrent - 1));
+  lbNext.addEventListener('click', () => swapTo(lbCurrent + 1));
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLB(); });
+  document.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLB();
+    else if (e.key === 'ArrowLeft') swapTo(lbCurrent - 1);
+    else if (e.key === 'ArrowRight') swapTo(lbCurrent + 1);
+  });
+
+  // touch swipe in lightbox
+  let touchX = 0, touchY = 0;
+  lightbox.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, {passive:true});
+  lightbox.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) swapTo(lbCurrent + (dx < 0 ? 1 : -1));
+    else if (dy > 100 && Math.abs(dy) > Math.abs(dx)) closeLB();
+  }, {passive:true});
 </script>
 </body>
 </html>
